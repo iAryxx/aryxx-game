@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08090d"><title>ARYXX // NEON PROTOCOL</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--gold:#ffd36b;--gold2:#ff9f1c;--bg:#08090d;--panel:#11141c;--muted:#9299a8;--line:#ffffff16;--cyan:#54e7ff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--bg);color:#f7f8fb;font-family:Inter,system-ui,Arial,sans-serif;overflow:hidden;touch-action:pan-y}
+body{display:grid;place-items:center}.app{position:relative;width:min(100vw,560px);height:100dvh;max-height:980px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#55401c55,transparent 48%),linear-gradient(160deg,#11141c,#07080c 65%);isolation:isolate}
+.app:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%);pointer-events:none}
+header{height:68px;padding:13px 17px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:3;background:#08090dbb;backdrop-filter:blur(14px)}
+.brand{font-weight:1000;letter-spacing:5px;color:var(--gold);font-size:21px;text-shadow:0 0 20px #ffb52c66}.brand small{display:block;font-size:8px;letter-spacing:3px;color:#8f95a4;margin-top:1px}
+.wallet{border:1px solid #ffcf6040;background:#ffca3010;padding:8px 12px;border-radius:12px;color:var(--gold);font-weight:900;font-size:13px}
+main{height:calc(100% - 136px);overflow:auto;position:relative;z-index:1;padding:16px 16px 22px;scrollbar-width:none}main::-webkit-scrollbar{display:none}
+nav{height:68px;position:absolute;bottom:0;left:0;right:0;z-index:5;display:flex;background:#090b10ed;border-top:1px solid var(--line);backdrop-filter:blur(18px);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:#7f8796;font-size:10px;font-weight:800;letter-spacing:.5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}nav button span{font-size:19px}nav button.active{color:var(--gold)}
+.page{display:none;opacity:0;transform:translateX(24px)}.page.active{display:block;opacity:1;transform:translateX(0)}.page.entering{animation:pageIn .34s cubic-bezier(.2,.8,.2,1) both}.page.leaving{animation:pageOut .22s ease both}@keyframes pageIn{from{opacity:0;transform:translateX(34px);filter:blur(3px)}to{opacity:1;transform:translateX(0);filter:blur(0)}}@keyframes pageOut{to{opacity:0;transform:translateX(-18px)}}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:900}.hero{border:1px solid #ffce5733;border-radius:22px;padding:19px;background:linear-gradient(135deg,#30240fdd,#13151c 62%,#101a20);box-shadow:0 15px 50px #0008;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffce5725;border-radius:50%;right:-65px;top:-75px;box-shadow:0 0 0 18px #ffce5708,0 0 0 38px #ffce5705}
+.hero h1{font-size:34px;letter-spacing:5px;margin:7px 0 4px;color:#fff;text-shadow:0 0 22px #ffc44d55}.hero p{color:#b4bac6;font-size:12px;line-height:1.55;margin:0 0 15px;max-width:260px}
+button{font:inherit;cursor:pointer}.primary{border:0;border-radius:12px;padding:13px 18px;font-weight:1000;color:#191207;background:linear-gradient(110deg,#ffe18b,#ffae27);box-shadow:0 7px 22px #ffb52c2c}.secondary{border:1px solid var(--line);background:#ffffff08;color:#eee;border-radius:11px;padding:10px 13px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:13px 0}.stat{background:#12151d;border:1px solid var(--line);border-radius:14px;padding:12px 9px}.stat b{display:block;font-size:20px;color:#fff}.stat small{color:var(--muted);font-size:9px;letter-spacing:1px}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.sectionhead h2{font-size:14px;letter-spacing:1px;margin:0}.sectionhead small{color:var(--muted);font-size:10px}
+.mission{display:flex;gap:11px;align-items:center;background:#11141b;border:1px solid var(--line);border-radius:13px;padding:12px;margin:8px 0}.icon{width:37px;height:37px;display:grid;place-items:center;background:#ffca3015;border:1px solid #ffca3030;border-radius:11px;font-size:19px}.mission div:nth-child(2){flex:1}.mission b{font-size:12px}.mission small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{font-size:9px;color:var(--gold);font-weight:900}
+.gamebox{height:min(61vh,610px);min-height:380px;position:relative;border:1px solid #ffca3040;border-radius:18px;overflow:hidden;background:#080a10;box-shadow:0 0 40px #ffb52c12}
+canvas{width:100%;height:100%;display:block;touch-action:none}.gamebox:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#ffffff08,transparent 24%,transparent 78%,#54e7ff08);mix-blend-mode:screen}.gamebox,.hero,.item,.mission{backdrop-filter:blur(8px)}.primary,.secondary,.item button{transition:transform .14s ease,filter .14s ease,box-shadow .14s ease}.primary:active,.secondary:active,.item button:active{transform:scale(.97);filter:brightness(1.15)}.gamehud{position:absolute;top:12px;left:13px;right:13px;display:flex;justify-content:space-between;pointer-events:none}.gamehud b{font-size:23px}.gamehud small{display:block;color:#9da5b3;font-size:9px;letter-spacing:1px}
+.overlay{position:absolute;inset:0;background:#05070bd9;backdrop-filter:blur(8px);display:grid;place-items:center;padding:18px;text-align:center}.modal{width:100%;max-width:320px;background:linear-gradient(145deg,#1b1b1c,#10131a);border:1px solid #ffcf5850;border-radius:19px;padding:22px;box-shadow:0 0 50px #ffb52c20}.modal h2{color:var(--gold);letter-spacing:3px;margin:0 0 8px}.modal p{color:#aeb5c2;font-size:12px;line-height:1.6}.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.item{background:#12151d;border:1px solid var(--line);border-radius:15px;padding:13px;min-height:145px;display:flex;flex-direction:column}.item .art{height:76px;display:grid;place-items:center;font-size:28px;text-shadow:0 0 14px currentColor;position:relative;margin:-2px -2px 8px;border-radius:12px;background:radial-gradient(ellipse at 50% 70%,#ffffff18,transparent 65%),linear-gradient(145deg,#ffffff0b,#00000012);overflow:hidden}.item .art:after{content:"";position:absolute;inset:auto 18% 5px;height:5px;border-radius:50%;background:#0009;filter:blur(4px)}.item .art svg{width:68px!important;height:68px!important;filter:drop-shadow(0 5px 5px #000b)}.item b{font-size:12px}.item small{font-size:10px;color:var(--muted);margin:4px 0 10px;flex:1}.item button{width:100%;padding:9px;border-radius:9px;border:1px solid #ffca3040;background:#ffca3012;color:var(--gold);font-size:11px;font-weight:900}.item button:disabled{opacity:.5}
+.progress{height:5px;border-radius:5px;background:#ffffff13;margin-top:8px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));border-radius:5px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.leader{display:flex;align-items:center;gap:11px;padding:12px;background:#12151d;border:1px solid var(--line);border-radius:12px;margin:7px 0}.rank{width:27px;color:var(--gold);font-weight:1000}.avatar{width:34px;height:34px;border-radius:11px;background:#ffca3018;display:grid;place-items:center}.leader .who{flex:1}.leader b{font-size:12px}.leader small{display:block;color:var(--muted);font-size:9px;margin-top:3px}.leader strong{color:var(--gold);font-size:13px}
+.note{padding:12px;border:1px solid #54e7ff35;background:#54e7ff0b;border-radius:12px;color:#a8dce4;font-size:10px;line-height:1.55;margin:12px 0}
+.coin-contact{margin:22px 0 8px;padding:16px 14px;text-align:center;border:1px solid #ffcf5855;border-radius:16px;background:linear-gradient(135deg,#211b10,#11151d 72%);box-shadow:0 8px 26px #0006,0 0 22px #ffbd3010;position:relative;overflow:hidden}.coin-contact:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#ffca3020,transparent 65%);pointer-events:none}.coin-contact-title{font-size:10px;font-weight:1000;letter-spacing:2px;color:var(--gold);margin-bottom:8px}.coin-contact-text{font-size:13px;font-weight:800;line-height:1.8;color:#f5f1e8}.coin-contact-id{display:inline-block;margin:7px 0;padding:7px 15px;border:1px solid #ffcf5866;border-radius:10px;background:#ffca3015;color:var(--gold);font-size:16px;font-weight:1000;text-decoration:none;direction:ltr}.coin-contact-thanks{font-size:11px;color:#aeb5c2;margin-top:2px}
+.pill{display:inline-block;padding:5px 8px;border-radius:8px;background:#ffffff0b;color:#b9c0cc;font-size:9px;font-weight:800}
+@media(min-width:560px){.app{border-left:1px solid #ffffff15;border-right:1px solid #ffffff15}}
+/* ===== Liquid Glass ===== */
+:root{--glass:linear-gradient(145deg,#ffffff1c,#ffffff08 42%,#ffffff05 70%,#ffffff10);--edge:#ffffff24;--shine:inset 0 1px 0 #ffffff45,inset 0 -1px 0 #ffffff12,inset 0 0 18px #ffffff0a,0 10px 30px #0005}
+.app{background:radial-gradient(circle at 8% 18%,#ffae2740,transparent 36%),radial-gradient(circle at 96% 46%,#54e7ff30,transparent 38%),radial-gradient(circle at 25% 92%,#8b5cff2e,transparent 40%),#090b11}
+main{height:100%;padding:80px 16px calc(100px + env(safe-area-inset-bottom));overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+header{position:absolute;top:6px;left:10px;right:10px;height:62px;border:1px solid var(--edge);border-radius:22px;background:#10131c8c;box-shadow:var(--shine);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%)}
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:66px;padding:5px;border:1px solid var(--edge);border-radius:28px;background:#11141d8c;box-shadow:var(--shine);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+nav::before{content:'';position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/5);border-radius:22px;background:linear-gradient(160deg,#ffffff30,#ffffff0a);box-shadow:inset 0 1px 0 #ffffff66,inset 0 -6px 14px #ffd36b20;transition:transform .42s cubic-bezier(.3,1.35,.5,1)}
+nav:has(button:nth-child(2).active)::before{transform:translateX(100%)}nav:has(button:nth-child(3).active)::before{transform:translateX(200%)}nav:has(button:nth-child(4).active)::before{transform:translateX(300%)}nav:has(button:nth-child(5).active)::before{transform:translateX(400%)}
+nav button{position:relative;direction:ltr}
+.gamebox,.hero,.item,.mission{backdrop-filter:none}
+.hero,.stat,.mission,.item,.leader,.coin-contact,.wallet,.pill,.secondary,.note{background:var(--glass);border-color:var(--edge);box-shadow:var(--shine)}
+.hero,.coin-contact{border-radius:26px}.stat,.mission,.item,.leader,.note{border-radius:20px}.wallet,.pill,.secondary,.primary,.item button{border-radius:999px}
+.primary{background:linear-gradient(180deg,#fff0bbf2,#ffbc3de0 55%,#ff9f1ce6);box-shadow:inset 0 1px 0 #fff,inset 0 -3px 8px #b8650055,0 8px 24px #ffb52c40}
+.gamebox{border-radius:26px;border-color:var(--edge)}.gamebox:after{mix-blend-mode:normal;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff40,inset 0 0 22px #ffffff10}
+.overlay{background:#05070b99}.modal{background:linear-gradient(145deg,#ffffff24,#ffffff0a 45%,#ffffff12),#12151ecc;border-color:var(--edge);border-radius:30px;box-shadow:var(--shine)}
+#soundBtn{background:#ffffff1c!important;box-shadow:inset 0 1px 0 #ffffff55}
+button,a{-webkit-tap-highlight-color:transparent}button{touch-action:manipulation}nav button span{transition:transform .25s cubic-bezier(.3,1.5,.5,1)}nav button.active span{transform:scale(1.18)}
+.page.entering{animation:pageIn .28s cubic-bezier(.2,.8,.2,1) both}@keyframes pageIn{from{opacity:0;transform:translate3d(22px,0,0)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){nav::before,nav button span{transition:none}.page.entering{animation:none}}
+/* ===== Motion ===== */
+@media(prefers-reduced-motion:no-preference){
+.page.active>*{animation:rise .55s cubic-bezier(.2,.9,.25,1.12) backwards}
+.page.active>:nth-child(2){animation-delay:.05s}.page.active>:nth-child(3){animation-delay:.1s}.page.active>:nth-child(4){animation-delay:.15s}.page.active>:nth-child(5){animation-delay:.2s}.page.active>:nth-child(n+6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0) scale(.97)}}
+.overlay:not(.hidden){animation:fade .25s ease both}.overlay:not(.hidden) .modal{animation:pop .5s cubic-bezier(.25,1.45,.4,1) both}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translate3d(0,30px,0) scale(.86)}}
+button,.coin-contact-id{transition:scale .35s cubic-bezier(.3,1.8,.5,1),filter .2s}button:active,.coin-contact-id:active{scale:.94;filter:brightness(1.18);transition-duration:.08s}
+.progress i{transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.hero::before{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,#ffffff1c,transparent);transform:translateX(-120%);animation:sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(340%)}}
+}
+.ripple{position:fixed;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle,#ffffffaa,#ffffff22 60%,transparent 70%);pointer-events:none;z-index:99}
+</style></head>
+<body><div class="app">
+<header><div class="brand">ARYXX<small>NEON PROTOCOL // SEASON 02</small></div><div class="wallet">✦ <span id="coins">0</span></div></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div class="eyebrow">WELCOME BACK, RUNNER</div><h1>BREAK THE<br>LIMIT.</h1><p>Survive the neon grid. Collect energy. Build your legend.</p><button class="primary" onclick="initAudio();sfx('menu');showPage('play')">▶ PLAY NOW</button></div>
+<div class="stats"><div class="stat"><b id="bestStat">0</b><small>PERSONAL BEST</small></div><div class="stat"><b id="runsStat">0</b><small>RUNS PLAYED</small></div><div class="stat"><b id="skinStat">01</b><small>SKIN EQUIPPED</small></div></div>
+<div class="sectionhead"><h2>DAILY OBJECTIVES</h2><small>RESET DAILY</small></div>
+<div class="mission"><div class="icon">⚡</div><div><b>First Contact</b><small>Play your first run</small><div class="progress"><i id="dailyBar" style="width:0%"></i></div></div><span class="tag" id="dailyState">0/1</span></div>
+<div class="sectionhead"><h2>YOUR NEXT MILESTONE</h2><small>ACHIEVEMENTS</small></div><div class="mission"><div class="icon">🏆</div><div><b>Getting Started</b><small>Reach a score of 100</small></div><span class="tag" id="achState">LOCKED</span></div>
+<div class="coin-contact" dir="rtl"><div class="coin-contact-title">✦ اطلاعیه ✦</div><div class="coin-contact-text">جهت رسیدن سکه ها به 20k به این آیدی پیام دهید</div><a class="coin-contact-id" href="https://t.me/iAryxx" target="_blank" rel="noopener">@iAryxx</a><div class="coin-contact-thanks">با تشکر</div></div>
+</section>
+<section class="page" id="play"><div class="row" style="margin-bottom:10px"><div><div class="eyebrow">ARCADE // SURVIVAL</div><b>NEON RUN</b></div><span class="pill">DRAG TO MOVE</span></div>
+<div class="gamebox"><canvas id="game"></canvas><button id="soundBtn" aria-label="Toggle sound" style="position:absolute;right:10px;top:10px;z-index:6;border:1px solid #ffffff44;background:#111a;color:#fff;border-radius:20px;padding:7px 10px;font-size:11px">🔊 SOUND</button><div class="gamehud"><div><small>SCORE</small><b id="score">0</b></div><div style="text-align:right"><small>BEST</small><b id="bestHud">0</b></div></div><div id="bossHud" class="hidden" style="position:absolute;top:66px;left:14%;right:14%;z-index:2;text-align:center;pointer-events:none"><b id="bossName" style="font-size:10px;letter-spacing:2px;color:#ff7188">BOSS</b><div style="height:8px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-top:5px;border:1px solid #ff718855"><i id="bossBar" style="display:block;width:100%;height:100%;background:linear-gradient(90deg,#ff315c,#ff9b72)"></i></div><small id="bossHPText" style="font-size:9px;color:#ffdce3">100 / 100 HP</small></div><button id="fireBtn" class="hidden" style="position:absolute;right:14px;bottom:16px;z-index:4;border:1px solid #8ff5ff99;background:#39d9ff22;color:#d9fbff;border-radius:50%;width:68px;height:68px;font-weight:1000;box-shadow:0 0 22px #39d9ff44;touch-action:none">FIRE</button><button id="susanooBtn" class="hidden" style="position:absolute;left:84px;bottom:15px;z-index:5;width:62px;height:62px;border-radius:50%;border:2px solid #45aaff;background:radial-gradient(circle,#123c68,#07101c);color:#e5f7ff;font-size:10px;font-weight:1000;box-shadow:0 0 18px #238bff88;touch-action:manipulation">青炎<br>SUSANOO</button><button id="voidBtn" class="hidden" style="position:absolute;left:155px;bottom:15px;z-index:5;width:62px;height:62px;border-radius:50%;border:2px solid #a9a0ff;background:radial-gradient(circle,#29204f,#080713);color:#f3efff;font-size:10px;font-weight:1000;box-shadow:0 0 20px #8977ff88;touch-action:manipulation">♾️<br>VOID</button><button id="sukunaBtn" class="hidden" style="position:absolute;left:226px;bottom:15px;z-index:5;width:62px;height:62px;border-radius:50%;border:2px solid #ff5265;background:radial-gradient(circle,#4b0712,#100409);color:#fff;font-size:10px;font-weight:1000;box-shadow:0 0 20px #ff173f88;touch-action:manipulation">⛩️<br>SHRINE</button><button id="timeStopBtn" class="hidden" style="position:absolute;left:13px;bottom:86px;z-index:5;width:62px;height:54px;border-radius:16px;border:2px solid #79eaff;background:radial-gradient(circle,#123c55,#07101c);color:#e5faff;font-size:10px;font-weight:1000;box-shadow:0 0 18px #238bff66;touch-action:manipulation">⏱️<br>STOP</button><button id="meteorBtn" class="hidden" style="position:absolute;left:84px;bottom:86px;z-index:5;width:62px;height:54px;border-radius:16px;border:2px solid #ffb45c;background:radial-gradient(circle,#553016,#160b05);color:#fff2df;font-size:10px;font-weight:1000;box-shadow:0 0 18px #ff8b2388;touch-action:manipulation">☄️<br>METEOR</button><button id="sharinganBtn" class="hidden" style="position:absolute;left:13px;bottom:15px;z-index:5;width:62px;height:62px;border-radius:50%;border:2px solid #ff465e;background:radial-gradient(circle,#4b0d1b,#10070d);color:#fff;font-size:10px;font-weight:1000;box-shadow:0 0 18px #ff244d88;touch-action:manipulation">◉<br>SHARINGAN</button>
+<div class="overlay" id="startOverlay"><div class="modal"><div style="font-size:35px">◈</div><h2>READY, RUNNER?</h2><p>Dodge the zombie horde and boss attacks. Collect energy and survive as long as you can.</p><button class="primary" id="startBtn">START RUN</button></div></div>
+<div class="overlay hidden" id="endOverlay"><div class="modal"><div style="font-size:32px">✦</div><h2>RUN COMPLETE</h2><p>Score: <b id="finalScore">0</b><br>Credits earned: <b id="earned">0</b></p><button class="primary" id="againBtn">RUN AGAIN</button><button class="secondary" style="margin:8px 0 0" onclick="showPage('home')">HOME</button></div></div></div>
+<p style="color:var(--muted);font-size:10px;text-align:center">Move your character with your finger. Avoid zombies, dodge boss patterns and collect ✦.</p>
+</section>
+<section class="page" id="shop"><div class="eyebrow">THE HANGAR</div><div class="sectionhead"><h2>POWER-UPS</h2><small>ONE USE PER RUN</small></div><div class="grid" id="powers"></div><div class="sectionhead"><h2>SHIP SKINS</h2><small>FAMOUS PEOPLE & ICONIC HEROES</small></div><div class="grid" id="skins"></div></section>
+<section class="page" id="ach"><div class="eyebrow">YOUR LEGACY</div><div class="sectionhead"><h2>ACHIEVEMENTS</h2><small id="achCount">0 / 6 UNLOCKED</small></div><div id="achList"></div></section>
+<section class="page" id="board"><div class="eyebrow">GLOBAL COMPETITION</div><div class="hero" style="margin-top:8px;padding:15px"><div class="eyebrow">WEEKLY CHAMPION</div><h2 style="margin:5px 0;color:var(--gold)">✦ WEEKLY PRIZE ✦</h2><p style="margin:0">Top verified score wins the weekly reward. Season resets every Monday (UTC).</p></div><div class="sectionhead"><h2>WEEKLY LEADERBOARD</h2><span class="pill">THIS WEEK</span></div><div id="leaderList"></div>
+<div class="note" id="boardStatus">Loading the global weekly leaderboard… Scores are linked to your Telegram account when the game is opened inside Telegram.</div>
+</section>
+</main>
+<nav><button class="active" data-page="home"><span>⌂</span>HOME</button><button data-page="play"><span>◈</span>PLAY</button><button data-page="shop"><span>▣</span>SHOP</button><button data-page="ach"><span>♜</span>AWARDS</button><button data-page="board"><span>♛</span>RANK</button></nav>
+</div>
+<script>
+(()=> {
+// Lightweight synthesized audio. Defined before every UI/game handler so
+// Start, shop purchases and menu interactions never fail when audio is unavailable.
+let soundOn=true, audioCtx=null, audioReady=false;
+function initAudio(){
+  if(!soundOn)return false;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return false;
+    if(!audioCtx)audioCtx=new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+    audioReady=true;return true;
+  }catch(e){console.warn('ARYXX audio unavailable:',e);return false;}
+}
+function sfx(kind='tap'){
+  if(!soundOn||!initAudio()||!audioCtx)return;
+  const now=audioCtx.currentTime;
+  if(kind==='slash'){
+    try{
+      const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type='sawtooth';o.frequency.setValueAtTime(980,now);o.frequency.exponentialRampToValueAtTime(150,now+.19);
+      g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.055,now+.012);g.gain.exponentialRampToValueAtTime(.0001,now+.22);
+      o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.23);
+      const o2=audioCtx.createOscillator(),g2=audioCtx.createGain();o2.type='triangle';o2.frequency.setValueAtTime(1450,now);o2.frequency.exponentialRampToValueAtTime(420,now+.12);g2.gain.setValueAtTime(.0001,now);g2.gain.exponentialRampToValueAtTime(.028,now+.008);g2.gain.exponentialRampToValueAtTime(.0001,now+.15);o2.connect(g2);g2.connect(audioCtx.destination);o2.start(now);o2.stop(now+.16);
+    }catch(e){}
+    return;
+  }
+  const patterns={
+    tap:[[523,.09,'sine',.018]], menu:[[392,.18,'sine',.018],[523,.22,'sine',.016],[659,.28,'sine',.014]],
+    buy:[[523,.16,'sine',.025],[659,.19,'sine',.022],[784,.30,'sine',.02]],
+    shoot:[[740,.055,'triangle',.012]], hit:[[392,.12,'sine',.025],[523,.18,'sine',.022],[659,.25,'sine',.018]], damage:[[440,.13,'sine',.03],[554,.18,'sine',.026],[659,.25,'sine',.022],[880,.32,'sine',.014]],
+    coin:[[784,.12,'sine',.025],[988,.16,'sine',.022],[1175,.24,'sine',.018]], boss:[[196,.24,'sine',.025],[147,.32,'triangle',.018]],
+    freeze:[[523,.22,'sine',.022],[784,.3,'sine',.018],[1046,.38,'sine',.014]], sharingan:[[196,.22,'sine',.028],[392,.28,'triangle',.024],[587,.34,'sine',.022],[784,.52,'sine',.020],[1175,.72,'triangle',.014]], shrine:[[110,.35,'sawtooth',.018],[164,.42,'sine',.024],[220,.55,'triangle',.022],[330,.7,'sine',.018],[440,.8,'sine',.014]],
+    win:[[523,.18,'sine',.025],[659,.2,'sine',.022],[784,.22,'sine',.02],[1046,.36,'sine',.016]],
+    zombie:[[196,.15,'triangle',.012]]
+  };
+  (patterns[kind]||patterns.tap).forEach((v,i)=>{
+    try{const [freq,dur,wave,vol]=v;const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type=wave;o.frequency.setValueAtTime(freq,now+i*.075);g.gain.setValueAtTime(.0001,now+i*.075);
+      g.gain.exponentialRampToValueAtTime(vol,now+i*.075+.025);g.gain.exponentialRampToValueAtTime(.0001,now+i*.075+dur);
+      o.connect(g);g.connect(audioCtx.destination);o.start(now+i*.075);o.stop(now+i*.075+dur+.02);
+    }catch(e){}
+  });
+}
+window.initAudio=initAudio;window.sfx=sfx;
+const tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand();tg?.setHeaderColor?.('#08090d');tg?.setBackgroundColor?.('#08090d')}catch(e){}
+const API='https://aryxx-profiles.arsamcodgamer123.workers.dev';
+const $=id=>document.getElementById(id);
+
+// Each Telegram account gets its own local save namespace.
+// Outside Telegram, the game uses a separate guest profile.
+const telegramUser = tg?.initDataUnsafe?.user || null;
+const accountKey = telegramUser?.id ? 'tg_' + String(telegramUser.id) : 'guest';
+const storagePrefix = 'aryxx_' + accountKey + '_';
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(storagePrefix+k))??d}catch{return d}};
+const set=(k,v)=>localStorage.setItem(storagePrefix+k,JSON.stringify(v));
+const defaultData=()=>({coins:0,best:0,runs:0,skin:'sukuna',owned:['core','sukuna'],powers:{shield:0,magnet:0,boost:0,slow:0,pulse:0,double:0,sharingan:0,susanoo:0,void:0,sukuna:0,timeStop:0,meteor:0},ach:[],scores:[],totalOrbs:0});
+
+// One-time migration: preserve the old shared save for the first Telegram
+// account that opens this updated version, without sharing it with other accounts.
+function loadPlayerData(){
+  const currentKey=storagePrefix+'data';
+  try {
+    const existing=localStorage.getItem(currentKey);
+    if(existing) return JSON.parse(existing);
+    const legacy=localStorage.getItem('aryxx_data');
+    if(legacy && telegramUser?.id && !localStorage.getItem('aryxx_legacy_migrated')){
+      localStorage.setItem(currentKey,legacy);
+      localStorage.setItem('aryxx_legacy_migrated','1');
+      return JSON.parse(legacy);
+    }
+  } catch(e) {}
+  return defaultData();
+}
+let data=loadPlayerData();
+// Sukuna is the default starter skin for every local profile.
+data.skin='sukuna';
+data.owned=Array.isArray(data.owned)?data.owned:[];
+if(!data.owned.includes('sukuna'))data.owned.unshift('sukuna');
+set(storagePrefix+'data',data);
+const skins=[
+['sukuna','RYOMEN SUKUNA','宿','FREE','#e85b70'],
+['madara','MADARA UCHIHA','斑',2900,'#9b3544'],
+['scorpion','SCORPION','忍','FREE','#e9b23b'],
+['core','CORE RUNNER','◈','FREE','#ffe08a'],
+['ember','FLAME NINJA','火',180,'#ff7657'],
+['frost','ICE WARRIOR','❄',260,'#6beaff'],
+['void','SHADOW HUNTER','◉',420,'#c28aff'],
+['royal','GOLDEN KNIGHT','♛',700,'#ffcf55'],
+['block','BLOCK HERO','▦',900,'#57d68d'],
+['speed','BLUE SPEEDSTER','⚡',1100,'#36c8ff'],
+['web','SPIDER HERO','✦',1300,'#ff526b'],
+['shinobi','LEAF SHINOBI','忍',1500,'#ff9b45'],
+['reaper','COSMIC REAPER','☠',1800,'#b4a0ff'],
+['ronaldo','CRISTIANO RONALDO','CR7',2400,'#f6d365'],
+['messi','LIONEL MESSI','M10',2400,'#76c7ff'],
+['neymar','NEYMAR JR','NJ',2200,'#f6c453'],
+['cyber','CYBER SAMURAI','⚔',1900,'#ff6c9b'],
+['pirate','STORM PIRATE','☠',1700,'#8bd6c7'],
+['phantom','NIGHT PHANTOM','👤',2100,'#c7a2ff'],
+['ranger','STAR RANGER','✦',2300,'#71e6ff'],
+['goku','SON GOKU','悟',3000,'#ff9b35'],
+['naruto','NARUTO','忍',2800,'#ff9a43'],
+['sonic','SONIC','S',2700,'#4e9dff'],
+['kratos','KRATOS','K',3200,'#d7dce5'],
+['cyberking','CYBER KING','CK',3500,'#8e83ff'],
+['itachi','ITACHI UCHIHA','写',2900,'#c52b39'],
+['obito','OBITO UCHIHA','忍',3000,'#6f7c91'],
+['luffy','MONKEY D. LUFFY','麦',2900,'#e34a3c']
+];
+const powers=[['shield','ENERGY SHIELD','🛡️','Blocks one collision.',90],['magnet','MAGNET FIELD','🧲','Attracts nearby energy.',70],['boost','PHASE BOOST','⚡','Brief speed burst + bonus.',110],['slow','TIME DILATION','⏳','Slows hazards for this run.',130],['pulse','NOVA PULSE','💥','Clears nearby hazards once.',160],['double','DOUBLE CREDITS','✦','Earn double credits this run.',180],['sharingan','SHARINGAN','👁️','One use: removes 50% of the active boss HP.',500],['susanoo','SUSANOO','🟦','One use: equip a spectral warrior, then fire blue flames that deal extra damage.',450],['void','UNLIMITED VOID','♾️','One use: trap the active boss in a cosmic domain.',1000],['sukuna','MALEVOLENT SHRINE','⛩️','One use: open a crimson domain and unleash automatic invisible slashes. Removes 50% of boss HP.',300],['timeStop','TIME STOP','⏱️','One use: freeze the boss and its attacks for 4 seconds.',220],['meteor','METEOR STRIKE','☄️','One use: call down a meteor that deals 28% of the boss maximum HP.',350]];
+const achievements=[['first','FIRST SIGNAL','Play your first run.','🎮',d=>d.runs>=1],['score100','CENTURY','Reach 100 points in one run.','💯',d=>d.best>=100],['score300','UNSTOPPABLE','Reach 300 points.','🔥',d=>d.best>=300],['collector','ENERGY HUNTER','Collect 25 energy orbs.','✦',d=>d.totalOrbs>=25],['veteran','VETERAN','Play 10 runs.','🏅',d=>d.runs>=10],['collector2','TREASURE VAULT','Own 3 ship skins.','💎',d=>d.owned.length>=3]];
+data.powers={...defaultData().powers,...(data.powers||{})};data.totalOrbs=data.totalOrbs||0;data.owned=Array.isArray(data.owned)?data.owned:['core'];if(!data.owned.includes('core'))data.owned.unshift('core');if(!data.owned.includes('sukuna'))data.owned.unshift('sukuna');
+let profileSyncTimer=null, profileSyncReady=false, profileSyncBusy=false, profileLoadDelay=2000, profileDirty=false;
+function profilePayload(){return {coins:data.coins,best:data.best,runs:data.runs,skin:data.skin,owned:data.owned,powers:data.powers,achievements:data.ach,ach:data.ach,totalOrbs:data.totalOrbs};}
+const copy=o=>JSON.parse(JSON.stringify(o));
+// Last state known to be on the server. Anything local beyond it has not been uploaded yet.
+let syncedBase=get('synced',null);
+if(!syncedBase){syncedBase=copy(profilePayload());set('synced',syncedBase);}
+function markSynced(sent){syncedBase=sent;set('synced',sent);}
+async function profileRequest(body){
+  const ctrl=new AbortController(), timer=setTimeout(()=>ctrl.abort(),10000);
+  try{
+    const res=await fetch(API+'/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,...body}),signal:ctrl.signal});
+    if(!res.ok) throw new Error('Profile request failed: '+res.status);
+    return res;
+  }finally{clearTimeout(timer);}
+}
+// Server value plus whatever changed on this phone since the last successful sync.
+function mergeProfile(p){
+  const base=syncedBase, num=v=>Number(v)||0;
+  const add=(c,l,b)=>Math.max(0,num(c)+num(l)-num(b));
+  const union=(...lists)=>[...new Set(lists.flatMap(x=>Array.isArray(x)?x:[]))];
+  const powersMerged={...defaultData().powers,...(p.powers||{})};
+  for(const k of Object.keys(data.powers)) powersMerged[k]=add(powersMerged[k],data.powers[k],(base.powers||{})[k]);
+  return {...defaultData(),...data,...p,
+    coins:add(p.coins??data.coins,data.coins,p.coins==null?data.coins:base.coins),
+    runs:add(p.runs??data.runs,data.runs,p.runs==null?data.runs:base.runs),
+    totalOrbs:add(p.totalOrbs??data.totalOrbs,data.totalOrbs,p.totalOrbs==null?data.totalOrbs:base.totalOrbs),
+    best:Math.max(num(p.best),num(data.best)),
+    powers:powersMerged,
+    owned:union(['core','sukuna'],p.owned,data.owned),
+    ach:union(p.ach,p.achievements,data.ach),
+    skin:'sukuna'};
+}
+function syncProfileToServer(delay=350){
+  if(!tg?.initData) return;
+  profileDirty=true;
+  if(!profileSyncReady) return; // never upload before the server copy has been read
+  clearTimeout(profileSyncTimer);
+  profileSyncTimer=setTimeout(pushProfile,delay);
+}
+async function pushProfile(){
+  if(profileSyncBusy){syncProfileToServer(1000);return;}
+  profileSyncBusy=true;profileDirty=false;
+  const sent=copy(profilePayload());
+  try{await profileRequest({profile:sent});markSynced(sent);}
+  catch(e){console.warn('ARYXX profile sync:',e);profileDirty=true;syncProfileToServer(5000);}
+  finally{profileSyncBusy=false;}
+}
+function save(){set('data',data);updateUI();syncProfileToServer()}
+let profileLoading=false, profileRetryTimer=null;
+async function loadCloudProfile(){
+  if(!tg?.initData||profileSyncReady||profileLoading) return;
+  profileLoading=true;clearTimeout(profileRetryTimer);
+  try{
+    const res=await profileRequest({action:'load'});
+    const result=await res.json();
+    if(!result.success) throw new Error(result.error||'Profile load failed');
+    if(result.profile){
+      data=mergeProfile(result.profile);
+      markSynced(copy({...profilePayload(),...result.profile}));
+    }else{
+      // First visit: create this account's cloud profile from its local save.
+      const sent=copy(profilePayload());
+      await profileRequest({profile:sent});
+      markSynced(sent);
+    }
+    profileSyncReady=true;
+    save();renderShop();renderAch();
+  }catch(e){
+    console.warn('ARYXX cloud profile unavailable:',e);
+    // Local save stays usable; try again until the server answers.
+    profileRetryTimer=setTimeout(loadCloudProfile,profileLoadDelay);
+    profileLoadDelay=Math.min(profileLoadDelay*2,30000);
+  }finally{profileLoading=false;}
+}
+function resumeSync(){if(!profileSyncReady)loadCloudProfile();else if(profileDirty)syncProfileToServer(0);}
+window.addEventListener('online',resumeSync);
+document.addEventListener('visibilitychange',resumeSync);
+let activePage='home',pageBusy=false;
+function showPage(p){
+  if(p===activePage||pageBusy)return;
+  const next=$(p),current=$(activePage);if(!next)return;
+  pageBusy=true;current.classList.add('leaving');
+  setTimeout(()=>{current.classList.remove('active','leaving');next.classList.add('active','entering');activePage=p;
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+    if(p==='shop')renderShop();if(p==='ach')renderAch();if(p==='board')renderBoard();
+    setTimeout(()=>{next.classList.remove('entering');pageBusy=false},360);
+  },190);
+}
+window.showPage=showPage;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{initAudio();sfx('menu');showPage(b.dataset.page)});
+function updateUI(){$('coins').textContent=data.coins;$('bestStat').textContent=data.best;$('bestHud').textContent=data.best;$('runsStat').textContent=data.runs;$('skinStat').textContent=String(skins.findIndex(s=>s[0]===data.skin)+1).padStart(2,'0');$('dailyBar').style.width=data.runs?'100%':'0%';$('dailyState').textContent=data.runs?'1/1':'0/1';$('achState').textContent=data.best>=100?'UNLOCKED':'LOCKED'}
+function unlockCheck(){achievements.forEach(a=>{if(a[4](data)&&!data.ach.includes(a[0])){data.ach.push(a[0]);data.coins+=50}})}
+function skinCardArt(id,icon,color){
+ if(HERO[id])return heroCard(id);
+ const palettes={sukuna:['#e9b99d','#e8d9d1','#241b24','#e85b70'],madara:['#edc3a9','#17151b','#7e2634','#b58b62'],scorpion:['#d8ad83','#171717','#d8a52e','#b51e22'],itachi:['#edc3a9','#17151b','#171923','#c52b39'],obito:['#edc3a9','#25202a','#39495b','#9aa8bb'],luffy:['#efc6a5','#4a2b1d','#b82e2d','#f0c52d'],ronaldo:['#e8b28e','#111827','#e7e9ef','#d9aa36'],messi:['#e6b991','#70513c','#58a6e7','#f4f4f4'],neymar:['#d8a47f','#d8c07a','#f0d54e','#20242c'],spider:['#e5e9f2','#c9152e','#172d63','#f8f8ff'],goku:['#e8b28e','#171313','#ed7b22','#2463bd'],naruto:['#efbd91','#f0bd42','#f07a27','#233b78'],sonic:['#f3c7a1','#1453b5','#1453b5','#f5d65b'],kratos:['#e0c3aa','#e4e6eb','#9f2636','#252a32'],cyber:['#e4b7a0','#1b2034','#ec4f91','#54e7ff'],pirate:['#d9aa83','#1b2028','#397d7b','#d9c18a'],phantom:['#c9c4e7','#171827','#6551a8','#a88bff'],ranger:['#e9c39c','#243c67','#5ccce9','#f4e3a4'],cyberking:['#d7c6f4','#28233f','#7d63df','#ffd36b']};
+ const a=palettes[id];if(!a)return `<span>${icon}</span>`;
+ let hair='';
+ if(id==='sukuna')hair='<path d="M27 42 L20 19 L34 27 L39 8 L49 23 L59 8 L64 27 L80 17 L72 44 L64 34 L55 39 L49 27 L42 39 L34 33Z" fill="#e8d9d1" stroke="#a99a9b" stroke-width="2"/><path d="M31 30 Q50 21 69 30" stroke="#b9a9aa" stroke-width="2" fill="none"/>';
+ else if(id==='madara')hair='<path d="M27 42 L15 12 L31 23 L34 3 L45 21 L54 2 L61 23 L82 12 L73 43 L68 27 L58 35 L50 20 L42 35 L32 27Z" fill="#111018" stroke="#050509" stroke-width="2"/><path d="M30 30 Q50 20 70 30" stroke="#27202b" stroke-width="3" fill="none"/>';
+ else if(id==='scorpion')hair='<path d="M27 39 L18 15 L37 27 L48 4 L57 27 L82 12 L72 43Z" fill="#171717" stroke="#090909" stroke-width="2"/>';
+ else if(id==='goku')hair='<path d="M27 39 L18 15 L37 27 L48 4 L57 27 L82 12 L72 43Z" fill="#171313" stroke="#0a0a0a" stroke-width="2"/>';
+ else if(id==='sonic')hair='<path d="M29 40 L10 17 L40 27 L50 4 L61 28 L86 16 L72 50Z" fill="#1453b5" stroke="#0a347e" stroke-width="3"/>';
+ else if(id==='naruto')hair='<path d="M27 38 Q20 9 49 12 Q77 8 74 39 L64 29 L57 17 L49 31 L40 18 L34 31Z" fill="#f0bd42" stroke="#9c6a22" stroke-width="2"/>';
+ else if(id==='kratos')hair='<path d="M27 35 Q50 12 73 35 L69 46 Q50 34 31 46Z" fill="#e6e8ed"/>';
+ else if(id==='spider')hair='<path d="M27 24 Q50 8 73 24 L69 44 L31 44Z" fill="#c9152e"/>';
+ else if(id==='phantom')hair='<path d="M25 42 Q20 10 50 10 Q80 10 75 42 L65 30 L50 18 L35 30Z" fill="#171827"/>';
+ else hair='<path d="M27 39 Q25 13 50 13 Q75 13 73 39 L67 34 Q50 25 33 34Z" fill="'+a[1]+'"/>';
+ let face=(id==='sukuna')?'<path d="M34 42 L45 40 M55 40 L66 42" stroke="#a51f39" stroke-width="2.5"/><circle cx="42" cy="44" r="2.5" fill="#3b1721"/><circle cx="58" cy="44" r="2.5" fill="#3b1721"/><path d="M35 51 L43 49 M57 49 L65 51" stroke="#a51f39" stroke-width="2"/>':(id==='madara')?'<path d="M34 42 Q42 37 48 42 M52 42 Q59 37 66 42" stroke="#4a1b29" stroke-width="2.5" fill="none"/><circle cx="42" cy="44" r="2.4" fill="#9c263e"/><circle cx="58" cy="44" r="2.4" fill="#9c263e"/>':(id==='itachi'||id==='obito')?'<circle cx="42" cy="43" r="3" fill="#b9162d"/><circle cx="58" cy="43" r="3" fill="#b9162d"/>':id==='spider'?'<path d="M36 40 L47 44 L42 51 L33 48Z M64 40 L53 44 L58 51 L67 48Z" fill="#fff" stroke="#172d63" stroke-width="2"/>':'<circle cx="42" cy="43" r="2.3" fill="#151515"/><circle cx="58" cy="43" r="2.3" fill="#151515"/><path d="M43 55 Q50 59 57 55" stroke="#704538" stroke-width="2" fill="none"/>';
+ let chest=id==='sukuna'?'<path d="M29 68 H71 V96 H29Z" fill="#e8d9d1"/><path d="M31 71 H69 V94 H31Z" fill="#241b24" stroke="#e85b70" stroke-width="2"/><path d="M35 76 L42 82 L35 88 M65 76 L58 82 L65 88" stroke="#e85b70" stroke-width="2" fill="none"/>':id==='madara'?'<path d="M29 68 H71 V96 H29Z" fill="#171923"/><path d="M29 70 L39 66 L50 74 L61 66 L71 70 V94 H29Z" fill="#7e2634" stroke="#b85a62" stroke-width="2"/><path d="M34 77 H66 M34 84 H66 M34 91 H66" stroke="#d18b83" stroke-width="2"/>':id==='scorpion'?'<path d="M29 68 H71 V96 H29Z" fill="#171717"/><path d="M30 71 L70 71 L62 81 L38 81Z" fill="#d8a52e"/><path d="M32 84 H68" stroke="#b51e22" stroke-width="5"/>':id==='itachi'?'<path d="M31 70 H69 V94 H31Z" fill="#171923"/><path d="M34 73 H66" stroke="#c52b39" stroke-width="4"/>':id==='obito'?'<path d="M31 70 H69 V94 H31Z" fill="#39495b"/><path d="M31 74 H69" stroke="#aab5c2" stroke-width="4"/>':id==='luffy'?'<path d="M31 70 H69 V94 H31Z" fill="#b82e2d"/><path d="M31 69 H69" stroke="#f0c52d" stroke-width="5"/>':id==='spider'?'<path d="M50 68 L40 80 L50 91 L60 80Z" fill="#fff"/><path d="M50 67 V91 M39 78 H61" stroke="#fff" stroke-width="2"/>':id==='kratos'?'<path d="M37 67 L60 91" stroke="#b92e3d" stroke-width="7"/>':id==='goku'?'<path d="M32 73 H68 V93 H32Z" fill="#ed7b22"/><path d="M32 76 H68" stroke="#f7cb59" stroke-width="3"/>':id==='naruto'?'<path d="M32 69 H68 V94 H32Z" fill="#f07a27"/><path d="M32 73 H68" stroke="#233b78" stroke-width="4"/>':'<path d="M31 70 H69 V94 H31Z" fill="'+a[2]+'"/><path d="M31 73 H69" stroke="'+a[3]+'" stroke-width="4"/>';
+ return `<svg viewBox="0 0 100 100" width="78" height="78" aria-hidden="true"><defs><linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a[2]}"/><stop offset="1" stop-color="${a[3]}"/></linearGradient></defs><path d="M13 100 Q15 62 50 62 Q85 62 87 100Z" fill="url(#g${id})" stroke="#fff" stroke-width="1.5"/><path d="M34 67 L50 78 L66 67" fill="none" stroke="${a[3]}" stroke-width="4"/><ellipse cx="50" cy="43" rx="23" ry="27" fill="${a[0]}" stroke="#fff" stroke-width="1.5"/>${hair}${face}${chest}</svg>`;
+}
+function renderShop(){ $('powers').innerHTML=powers.map(p=>`<div class="item"><div class="art">${p[2]}</div><b>${p[1]}</b><small>${p[3]}<br>Owned: ${data.powers[p[0]]||0}</small><button onclick="buyPower('${p[0]}',${p[4]})">BUY · ${p[4]} ✦</button></div>`).join('');$('skins').innerHTML=skins.map(s=>`<div class="item"><div class="art" style="color:${s[4]}">${skinCardArt(s[0],s[2],s[4])}</div><b>${s[1]}</b><small>${data.owned.includes(s[0])?'Unlocked':s[3]+' credits'}</small><button ${data.skin===s[0]?'disabled':''} onclick="skinAction('${s[0]}',${s[3]})">${data.skin===s[0]?'EQUIPPED':data.owned.includes(s[0])?'EQUIP':'UNLOCK · '+s[3]+' ✦'}</button></div>`).join('')}
+window.buyPower=(id,cost)=>{if(data.coins<cost)return alert('Not enough credits yet.');initAudio();sfx('buy');data.coins-=cost;data.powers[id]=(data.powers[id]||0)+1;save();renderShop()};
+window.skinAction=(id,cost)=>{if(!data.owned.includes(id)){if(data.coins<cost)return alert('Not enough credits yet.');initAudio();sfx('buy');data.coins-=cost;data.owned.push(id)}else{initAudio();sfx('menu')}data.skin=id;save();renderShop()};
+function renderAch(){$('achCount').textContent=data.ach.length+' / '+achievements.length+' UNLOCKED';$('achList').innerHTML=achievements.map(a=>`<div class="mission"><div class="icon">${a[3]}</div><div><b>${a[1]}</b><small>${a[2]}</small></div><span class="tag">${data.ach.includes(a[0])?'✓ CLAIMED':'LOCKED'}</span></div>`).join('')}
+async function renderBoard(){
+  $('leaderList').innerHTML='<div class="mission"><div class="icon">♛</div><div><b>Loading leaderboard…</b><small>Connecting to ARYXX server</small></div></div>';
+  try{
+    const res=await fetch(API+'/api/leaderboard');
+    if(!res.ok) throw new Error('Server error '+res.status);
+    const result=await res.json();
+    const arr=result.leaderboard||[];
+    $('leaderList').innerHTML=arr.length?arr.map((x,i)=>`<div class="leader"><div class="rank">#${i+1}</div><div class="avatar">${i===0?'♛':'◈'}</div><div class="who"><b>${escapeHTML(x.username||'Runner')}</b><small>GLOBAL · THIS WEEK</small></div><strong>${x.score}</strong></div>`).join(''):'<div class="mission"><div class="icon">♛</div><div><b>No scores yet</b><small>Be the first to set a weekly record.</small></div></div>';
+    $('boardStatus').textContent='LIVE GLOBAL LEADERBOARD · Week starting '+result.week+' (UTC).';
+  }catch(e){
+    $('leaderList').innerHTML='<div class="mission"><div class="icon">⚠️</div><div><b>Could not load leaderboard</b><small>Check the Worker API and try again.</small></div></div>';
+    $('boardStatus').textContent='Server connection failed: '+e.message;
+  }
+}
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function submitScore(final){
+  if(!tg?.initData){$('boardStatus').textContent='Open ARYXX from its Telegram bot to submit scores to the global leaderboard.';return;}
+  try{
+    const res=await fetch(API+'/api/score',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData,score:final})});
+    const result=await res.json();
+    if(!res.ok||!result.success) throw new Error(result.error||'Score submission failed');
+    $('boardStatus').textContent='Your score was submitted to the global weekly leaderboard.';
+    await renderBoard();
+  }catch(e){$('boardStatus').textContent='Could not submit score: '+e.message;}
+}
+const canvas=$('game'),ctx=canvas.getContext('2d',{alpha:false}),box=canvas.parentElement;
+let W=0,H=0,dpr=1,ship,blocks=[],orbs=[],particles=[],stars=[],shots=[],score=0,speed=3,playing=false,last=0,spawn=0,orbTimer=0,pointer=false,shield=false,magnet=false,boost=false,boostTime=0;
+let boss=null,bossTimer=0,shotTimer=0,shake=0,timeStop=0,sukunaLastSlash=-1,frameCount=0,fpsNow=60,fpsStamp=0,slow=false,pulse=false,doubleCredits=false,freezeMode=0,freezeWarn=0,sharinganAnim=0,sharinganTotal=0,sharinganResolve=false,bossIndex=0,susanooActive=0,susanooIntro=0,voidAnim=0,voidTotal=0,sukunaAnim=0,sukunaTotal=0;
+const bossTypes=[
+ {name:'THE ABYSSAL',kind:'beast',hp:1650,color:'#a44cff',accent:'#ff4e83'},
+ {name:'IRON NIGHTMARE',kind:'machine',hp:1950,color:'#ff5b50',accent:'#ffd166'},
+ {name:'THE VOID WRAITH',kind:'wraith',hp:1600,color:'#55eaff',accent:'#b48cff'},
+ {name:'THE MASKED CALLER',kind:'mask',hp:2100,color:'#e8edf5',accent:'#ff315c'},
+ {name:'MUTANT OVERLORD',kind:'mutant',hp:2450,color:'#79e05a',accent:'#d7ff70'},
+ {name:'FROST TITAN',kind:'titan',hp:2300,color:'#69dfff',accent:'#e5fbff'},
+ {name:'CRIMSON DRAGON',kind:'dragon',hp:2600,color:'#ff654c',accent:'#ffc05a'},
+ {name:'THE TOXIC QUEEN',kind:'queen',hp:2400,color:'#b7ef45',accent:'#f2ff8a'}
+];
+const bgLayer=document.createElement('canvas');
+// lighter glow = much cheaper frames
+const blurProp=Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype,'shadowBlur');
+if(blurProp)Object.defineProperty(ctx,'shadowBlur',{get(){return blurProp.get.call(this)},set(v){blurProp.set.call(this,v*.5)}});
+function paintBg(){bgLayer.width=canvas.width;bgLayer.height=canvas.height;const g=bgLayer.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);const grad=g.createRadialGradient(W/2,H*.35,5,W/2,H*.35,H*.9);grad.addColorStop(0,'#171a25');grad.addColorStop(1,'#06070b');g.fillStyle=grad;g.fillRect(0,0,W,H);g.strokeStyle='#d5a43a0d';g.lineWidth=1;for(let x=0;x<W;x+=42){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke()}}
+function resize(){let r=box.getBoundingClientRect();if(!r.width||!r.height)return;dpr=Math.min(devicePixelRatio||1,1.25);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(65,Math.floor(W*H/5000))},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*1.7+.3}));paintBg()}
+new ResizeObserver(resize).observe(box);resize();
+function start(){score=0;speed=2.7;freezeMode=0;freezeWarn=0;spawn=0;orbTimer=0;blocks=[];orbs=[];particles=[];shots=[];boss=null;bossTimer=1050+Math.random()*220;bossIndex=0;sharinganAnim=0;sharinganTotal=0;sharinganResolve=false;shotTimer=0;shake=0;ship={x:W/2,y:H*.82,r:12};shield=(data.powers.shield||0)>0;magnet=(data.powers.magnet||0)>0;boost=(data.powers.boost||0)>0;slow=(data.powers.slow||0)>0;pulse=(data.powers.pulse||0)>0;doubleCredits=(data.powers.double||0)>0;boostTime=0;if(shield)data.powers.shield--;if(magnet)data.powers.magnet--;if(boost){data.powers.boost--;boostTime=220}if(slow)data.powers.slow--;if(pulse){data.powers.pulse--;blocks=[];burst(W/2,H/2,'#8ff5ff',35)}if(doubleCredits)data.powers.double--;orbsCollected=0;save();$('score').textContent='0';$('startOverlay').classList.add('hidden');$('endOverlay').classList.add('hidden');$('bossHud').classList.add('hidden');$('fireBtn').classList.add('hidden');$('sharinganBtn').classList.add('hidden');$('susanooBtn').classList.add('hidden');$('voidBtn').classList.add('hidden');$('sukunaBtn').classList.add('hidden');$('timeStopBtn').classList.add('hidden');$('meteorBtn').classList.add('hidden');timeStop=0;susanooActive=0;susanooIntro=0;voidAnim=0;voidTotal=0;playing=true;last=0;requestAnimationFrame(loop)}
+function finish(){if(!playing)return;playing=false;let final=Math.floor(score),earned=Math.max(5,Math.floor(final/8))*(doubleCredits?2:1);data.runs++;data.best=Math.max(data.best,final);data.coins+=earned;data.scores.push({name:tg?.initDataUnsafe?.user?.username||tg?.initDataUnsafe?.user?.first_name||'Runner',score:final});data.totalOrbs+=orbsCollected;sfx('hit');unlockCheck();$('finalScore').textContent=final;$('earned').textContent=earned;$('endOverlay').classList.remove('hidden');$('bossHud').classList.add('hidden');$('fireBtn').classList.add('hidden');$('sharinganBtn').classList.add('hidden');$('susanooBtn').classList.add('hidden');$('voidBtn').classList.add('hidden');$('sukunaBtn').classList.add('hidden');$('timeStopBtn').classList.add('hidden');$('meteorBtn').classList.add('hidden');save();submitScore(final)}
+let orbsCollected=0;
+let lastPointerX=null;
+function move(x){if(playing&&sharinganAnim<=0){if(lastPointerX===null){lastPointerX=x;return}const dx=x-lastPointerX;lastPointerX=x;ship.x=Math.max(18,Math.min(W-18,ship.x+dx*1.08))}}
+function fireShot(){if(playing&&boss){shots.push({x:ship.x,y:ship.y-15,vy:-10,damage:susanooActive>0?22:10,blue:susanooActive>0});sfx('shoot')}}
+function useTimeStop(){if(!playing||!boss||timeStop>0||!(data.powers.timeStop>0))return;data.powers.timeStop--;timeStop=240;$('timeStopBtn').classList.add('hidden');burst(boss.x,boss.y,'#8feaff',34);sfx('freeze');save()}
+$('timeStopBtn').addEventListener('click',useTimeStop);
+function useMeteor(){if(!playing||!boss||!(data.powers.meteor>0))return;data.powers.meteor--;const x=boss.x,y=boss.y;burst(x,y,'#ffb45c',58);shake=12;damageBoss(Math.ceil(boss.maxHp*.28));$('meteorBtn').classList.add('hidden');sfx('boss');save()}
+$('meteorBtn').addEventListener('click',useMeteor);
+function useSusanoo(){if(!playing||!boss||sharinganAnim>0||susanooActive>0||susanooIntro>0||!(data.powers.susanoo>0))return;data.powers.susanoo--;susanooIntro=48;susanooActive=720;$('susanooBtn').classList.add('hidden');sfx('freeze');save()}
+$('susanooBtn').addEventListener('click',useSusanoo);
+function useVoid(){if(!playing||!boss||sharinganAnim>0||voidAnim>0||!(data.powers.void>0))return;data.powers.void--;voidTotal=480;voidAnim=voidTotal;$('voidBtn').classList.add('hidden');$('fireBtn').classList.add('hidden');$('sharinganBtn').classList.add('hidden');$('susanooBtn').classList.add('hidden');sfx('freeze');save()}
+$('voidBtn').addEventListener('click',useVoid);
+
+function useSukuna(){if(!playing||!boss||sharinganAnim>0||voidAnim>0||sukunaAnim>0||!(data.powers.sukuna>0))return;data.powers.sukuna--;sukunaTotal=540;sukunaAnim=sukunaTotal;sukunaLastSlash=-1;$('sukunaBtn').classList.add('hidden');$('fireBtn').classList.add('hidden');$('sharinganBtn').classList.add('hidden');$('susanooBtn').classList.add('hidden');$('voidBtn').classList.add('hidden');sfx('shrine');save()}
+$('sukunaBtn').addEventListener('click',useSukuna);
+
+// One-use Sharingan: pause the arena, play an automatic dark illusion sequence, then halve boss HP.
+function useSharingan(){
+ if(!playing||!boss||sharinganAnim>0||!data.powers||!(data.powers.sharingan>0))return;
+ data.powers.sharingan=Math.max(0,data.powers.sharingan-1);
+ sharinganTotal=420;sharinganAnim=sharinganTotal;sharinganResolve=false;
+ $('sharinganBtn').classList.add('hidden');$('fireBtn').classList.add('hidden');
+ sfx('sharingan');save();
+}
+$('sharinganBtn').addEventListener('click',useSharingan);
+const fireBtn=$('fireBtn');fireBtn.addEventListener('pointerdown',e=>{e.preventDefault();fireShot();fireBtn.setPointerCapture?.(e.pointerId)});fireBtn.addEventListener('pointermove',e=>{if(e.buttons)fireShot()});
+canvas.addEventListener('pointerdown',e=>{initAudio();pointer=true;lastPointerX=e.clientX-box.getBoundingClientRect().left});
+canvas.addEventListener('pointermove',e=>{if(pointer)move(e.clientX-box.getBoundingClientRect().left)});
+window.addEventListener('pointerup',()=>{pointer=false;lastPointerX=null});
+window.addEventListener('pointercancel',()=>{pointer=false;lastPointerX=null});
+function burst(x,y,color,n=9){for(let i=0;i<n&&particles.length<150;i++)particles.push({x,y,vx:(Math.random()-.5)*5,vy:(Math.random()-.5)*5,life:18+Math.random()*12,max:30,color})}
+const HERO={
+ core:{main:'#2176c7',dark:'#0b2a4d',glow:'#ffe08a',head:'visor',back:'jet',item:'orb'},
+ ember:{main:'#d0401f',dark:'#48100a',glow:'#ffb13b',head:'hood',back:'scarf',item:'blades'},
+ frost:{main:'#2c9fc4',dark:'#0c3a55',glow:'#c8f8ff',head:'crest',back:'shards',item:'spear'},
+ void:{main:'#4d2a80',dark:'#140a2b',glow:'#c28aff',head:'hood',back:'cape',item:'bow'},
+ royal:{main:'#c4921b',dark:'#4d3504',glow:'#fff0a8',head:'helm',back:'cape',item:'shield'},
+ block:{main:'#3fae6c',dark:'#124028',glow:'#b9ffcb',head:'cube',back:'jet',item:'cubes'},
+ reaper:{main:'#3b3160',dark:'#0d0a1c',glow:'#b4a0ff',head:'skull',back:'cape',item:'scythe'},
+ cyber:{main:'#a3205f',dark:'#2a0a22',glow:'#54e7ff',head:'kabuto',back:'scarf',item:'blades'},
+ pirate:{main:'#237a6f',dark:'#0a2a2b',glow:'#d9c18a',head:'hat',back:'cape',item:'saber'},
+ phantom:{main:'#3a2b6b',dark:'#0e0a20',glow:'#c7a2ff',head:'mask',back:'wings',item:'orb'},
+ ranger:{main:'#1f6c96',dark:'#09283d',glow:'#71e6ff',head:'visor',back:'wings',item:'blaster'},
+ cyberking:{main:'#40369a',dark:'#120e38',glow:'#8e83ff',head:'crown',back:'wings',item:'orb'}
+};
+// Draws one hero around (0,0), about 64 wide and 72 tall. Used by both the game and the shop.
+function paintHero(g,id,t){
+ const h=HERO[id],s=Math.sin(t),O='#070910';
+ const path=(p,f,st=O,w=1.2)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();g.strokeStyle=st;g.lineWidth=w;g.stroke()};
+ const line=(p,c,w)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const dot=(x,y,r,f)=>{g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=f;g.fill()};
+ const metal=(x1,y1,x2,y2)=>{const q=g.createLinearGradient(x1,y1,x2,y2);q.addColorStop(0,'#ffffffdd');q.addColorStop(.25,h.main);q.addColorStop(1,h.dark);return q};
+ const armor=metal(-12,-14,14,22),trim=h.glow;
+ g.save();g.lineCap=g.lineJoin='round';
+ const aura=g.createRadialGradient(0,0,2,0,0,32);aura.addColorStop(0,h.glow+'55');aura.addColorStop(1,h.glow+'00');dot(0,0,32,aura);
+ // back gear
+ if(h.back==='cape')path([[-11,-8],[11,-8],[20+s*3,24],[11,21+s*2],[4,30-s*2],[-4,23+s],[-12,30+s*2],[-20+s*3,23]],metal(0,-8,0,32),trim,.9);
+ if(h.back==='scarf')for(const d of [0,1])path([[-4,-9],[-18-d*3,-4+d*7+s*3],[-30,2+d*10-s*4],[-17-d*2,3+d*7],[-3,-4]],d?h.main:trim,O,.8);
+ if(h.back==='wings')for(const d of [-1,1])for(let i=0;i<3;i++)path([[d*9,-5+i*5],[d*(31-i*4),-20+i*11+s*3],[d*(23-i*3),-4+i*9],[d*10,3+i*4]],metal(d*9,-18,d*30,12),trim,.8);
+ if(h.back==='shards')for(const d of [-1,1])for(let i=0;i<3;i++){const x=d*(19+i*4),y=-16+i*13+Math.sin(t+i*2)*2;path([[x,y-8],[x+3,y],[x,y+6],[x-3,y]],trim+'cc','#ffffff',.6)}
+ if(h.back==='jet')for(const d of [-1,1]){path([[d*9,-7],[d*19,-10],[d*19,9],[d*10,11]],metal(d*9,-10,d*19,11),trim,.8);const f=14+s*4;path([[d*11,11],[d*18,11],[d*14.5,11+f]],trim+'aa',trim+'55',.5)}
+ // legs
+ for(const d of [-1,1]){const k=d*s*1.6;line([[d*4,12],[d*6,23+k]],O,8.5);line([[d*4,12],[d*6,23+k]],h.dark,6);path([[d*2.5,20+k],[d*9.5,20+k],[d*11,29+k],[d*2,29+k]],metal(d*2,20,d*11,29));line([[d*4,22+k],[d*9,22+k]],trim,1.1)}
+ // torso, belt, core light
+ path([[-12,-8],[12,-8],[13,0],[8,14],[-8,14],[-13,0]],armor);
+ path([[-10,-6],[0,-2],[10,-6],[7,4],[0,7],[-7,4]],metal(-8,-8,8,8),trim,.7);
+ path([[-8,11],[8,11],[9,15],[-9,15]],h.dark,trim,.7);
+ g.shadowColor=trim;g.shadowBlur=14;path([[0,-.5],[3,3],[0,6.5],[-3,3]],'#ffffff',trim,1);g.shadowBlur=0;
+ // arms and shoulders
+ for(const d of [-1,1]){const k=-d*s*1.5;line([[d*12,-3],[d*17,5],[d*16,12+k]],O,7.5);line([[d*12,-3],[d*17,5],[d*16,12+k]],h.main,5);path([[d*13,7+k],[d*19.5,7+k],[d*19,14+k],[d*13.5,14+k]],metal(d*13,7,d*19,14),trim,.6);dot(d*16,15.5+k,3,h.dark);
+  path([[d*7,-10],[d*16,-11],[d*20,-4],[d*17,1],[d*10,-1]],metal(d*7,-11,d*20,1),trim,1)}
+ // head
+ const face=[[-8.5,-24],[-5,-29],[5,-29],[8.5,-24],[7.5,-13],[0,-8],[-7.5,-13]];
+ const eyes=()=>{g.shadowColor=trim;g.shadowBlur=12;for(const d of [-1,1])path([[d*1.4,-18],[d*6,-20.5],[d*5,-16.5]],'#ffffff',trim,.8);g.shadowBlur=0};
+ const visor=()=>{g.shadowColor=trim;g.shadowBlur=14;path([[-7,-22],[7,-22],[5,-17],[-5,-17]],trim,'#ffffff',.7);g.shadowBlur=0;line([[-4,-20.5],[1,-20.5]],'#ffffff',1)};
+ if(h.head==='hood'){path([[-12,-9],[-12,-25],[0,-36],[12,-25],[12,-9],[0,-6]],metal(-12,-36,12,-6),trim,1);path([[-7.5,-23],[0,-28],[7.5,-23],[6,-12],[0,-9],[-6,-12]],O);eyes()}
+ else if(h.head==='cube'){path([[-11,-31],[11,-31],[11,-10],[-11,-10]],metal(-11,-31,11,-10),trim,1.2);path([[-8,-25],[8,-25],[8,-17],[-8,-17]],O);g.fillStyle=trim;g.fillRect(-6,-23,4,4);g.fillRect(2,-23,4,4);line([[0,-31],[0,-37]],trim,1.5);g.fillRect(-2.5,-40,5,5)}
+ else if(h.head==='skull'){path([[-13,-8],[-13,-27],[0,-38],[13,-27],[13,-8],[0,-5]],metal(-13,-38,13,-5),trim,1);path(face,'#e9e4f5');for(const d of [-1,1]){dot(d*3.6,-19,2.7,O);dot(d*3.6,-19,1.1,trim)}path([[0,-16],[1.5,-13],[-1.5,-13]],O);for(const x of [-3,0,3])line([[x,-11.5],[x,-9]],O,.8)}
+ else{path(face,armor,O,1.2);
+  if(h.head==='visor'){visor();for(const d of [-1,1])path([[d*8,-24],[d*12.5,-27],[d*11,-15],[d*8,-15]],h.dark,trim,.8);path([[-1.5,-34],[1.5,-34],[2,-28],[-2,-28]],trim)}
+  if(h.head==='helm'){path([[-2,-29],[-1,-39],[6,-37+s],[2,-29]],'#d8394a');path([[-8,-21],[8,-21],[8,-18],[1.5,-18],[1.5,-10],[-1.5,-10],[-1.5,-18],[-8,-18]],O,trim,.7);for(const d of [-1,1])dot(d*4,-19.5,1,'#ffffff')}
+  if(h.head==='crest'){eyes();for(const d of [-2,-1,0,1,2])path([[d*4-2.5,-28],[d*5.5,-41+Math.abs(d)*4],[d*4+2.5,-28]],trim,'#ffffff',.7)}
+  if(h.head==='kabuto'){path([[-13,-22],[-9,-31],[0,-34],[9,-31],[13,-22],[0,-25]],metal(-13,-34,13,-22),trim,1);for(const d of [-1,1])path([[d*2,-31],[d*13,-41],[d*8,-30]],trim,'#ffffff',.6);visor();path([[-5,-14],[5,-14],[0,-9]],h.dark,trim,.7)}
+  if(h.head==='hat'){eyes();line([[-8,-22],[-2,-17]],O,2.4);dot(-4.5,-19,2.8,O);path([[-18,-24],[-9,-29],[-6,-37],[6,-37],[9,-29],[18,-24],[0,-23]],'#152330',trim,1);dot(0,-31,2.5,'#f2ecd8');line([[7,-33],[15,-41+s]],'#e85b70',2.5)}
+  if(h.head==='mask'){path([[-9,-26],[0,-30],[9,-26],[6,-12],[0,-8],[-6,-12]],'#ebe6ff',trim,.8);for(const d of [-1,1])path([[d*1.5,-19],[d*6.5,-23],[d*5,-17]],O);line([[0,-28],[0,-23]],trim,1.2);line([[-3,-12],[3,-12]],O,.8)}
+  if(h.head==='crown'){visor();path([[-10,-27],[-12,-39],[-5,-32],[0,-42],[5,-32],[12,-39],[10,-27]],metal(-10,-42,10,-27),'#ffd36b',1.3);for(const x of [-6,0,6])dot(x,-30,1.3,x?trim:'#ffffff')}
+ }
+ // hand item
+ g.shadowColor=trim;g.shadowBlur=9;
+ if(h.item==='blades')for(const d of [-1,1])path([[d*16,14],[d*27,-12],[d*25,-2],[d*19,15]],'#e8f6ff',trim,.8);
+ if(h.item==='saber'){path([[17,13],[25,-4],[28,-18],[30,-3],[21,15]],'#e8f6ff',trim,.8);line([[14,13],[22,17]],'#ffd36b',2.5)}
+ if(h.item==='spear'){line([[22,27],[22,-24]],h.dark,2.6);path([[22,-37],[26,-27],[22,-21],[18,-27]],trim,'#ffffff',.8)}
+ if(h.item==='scythe'){line([[20,29],[20,-28]],'#8d86a8',2.6);path([[20,-30],[5,-37],[-4,-30],[9,-31],[20,-23]],trim,'#ffffff',.8)}
+ if(h.item==='bow'){g.beginPath();g.arc(12,5,18,-1.2,1.2);g.strokeStyle=trim;g.lineWidth=2.8;g.stroke();line([[18.5,-11.8],[18.5,21.8]],'#ffffffaa',.7)}
+ if(h.item==='shield'){path([[-27,0],[-18,-4],[-10,0],[-11,13],[-18,20],[-25,13]],metal(-27,-4,-10,20),'#fff0a8',1.5);path([[-18,2],[-15,8],[-18,14],[-21,8]],'#ffffff',trim,.6)}
+ if(h.item==='blaster'){path([[13,10],[28,9],[28,14],[20,15],[19,21],[15,20]],metal(13,9,28,21),trim,1);dot(29,11.5,2+s*.6,'#ffffff')}
+ if(h.item==='orb'){const y=2+s*3;dot(25,y,4.5,trim);dot(24,y-1,1.8,'#ffffff')}
+ if(h.item==='cubes')for(let i=0;i<3;i++){const a=t*.5+i*2.1;g.fillStyle=trim;g.fillRect(Math.cos(a)*27-2.5,Math.sin(a)*17-2.5,5,5)}
+ g.shadowBlur=0;
+ for(let i=0;i<6;i++){const p=(t*.16+i/6)%1;g.globalAlpha=1-p;dot(Math.sin(i*2.4+t*.3)*(12+p*10),27-p*48,1.2,trim)}
+ g.restore();
+}
+function drawHero(id){paintHero(ctx,id,performance.now()/160)}
+const heroCards={};
+function heroCard(id){
+ if(!heroCards[id]){const k=document.createElement('canvas');k.width=k.height=240;const g=k.getContext('2d');g.translate(120,124);g.scale(2.85,2.85);paintHero(g,id,1.1);heroCards[id]=k.toDataURL()}
+ return `<img src="${heroCards[id]}" alt="" width="80" height="80">`;
+}
+function drawShip(){
+ const skin=skins.find(s=>s[0]===data.skin)||skins[0],id=data.skin,color=skin[4];
+ ctx.save();ctx.translate(ship.x,ship.y);ctx.scale(.92,.92);ctx.lineCap='round';ctx.lineJoin='round';
+ if(HERO[id]){drawHero(id);ctx.restore();if(shield){ctx.beginPath();ctx.arc(ship.x,ship.y,30,0,Math.PI*2);ctx.strokeStyle='#59eaff';ctx.lineWidth=2;ctx.stroke()}return}
+ // A compact, fully articulated hero silhouette with layered lighting and readable costume details.
+ const sukuna=id==='sukuna',madara=id==='madara',scorpion=id==='scorpion',celeb=['ronaldo','messi','neymar'].includes(id),spider=id==='web'||id==='spider',goku=id==='goku',naruto=id==='naruto',sonic=id==='sonic',kratos=id==='kratos',itachi=id==='itachi',obito=id==='obito',luffy=id==='luffy',core=id==='core';
+ let suit=color,skinTone='#f0c9ad',hair='#5a3928'; if(sukuna){suit='#e8d9d1';skinTone='#edc3ad';hair='#e8d9d1'} if(madara){suit='#7e2634';skinTone='#edc3a9';hair='#111018'} if(scorpion){suit='#171717';skinTone='#d6b18f';hair='#171717'} if(core){suit='#3f78a8';hair='#65452f';}
+ if(id==='ronaldo'){suit='#e8edf5';hair='#25252a'} if(id==='messi'){suit='#58a9ed';hair='#65452f'} if(id==='neymar'){suit='#e6c94b';hair='#b88a38'}
+ if(goku){suit='#f07824';hair='#151018'} if(naruto){suit='#f07825';hair='#f2bd43'} if(sonic){suit='#1260d2';skinTone='#f1c59c';hair='#0751c5'} if(kratos){suit='#30343c';skinTone='#d8c3ad';hair='#dce0e7'} if(spider){suit='#c82035';skinTone='#e9edf4';hair='#bd1e32'} if(itachi){suit='#171923';skinTone='#e8c1a8';hair='#17151b'} if(obito){suit='#39495b';skinTone='#e9c3a7';hair='#25202a'} if(luffy){suit='#b82e2d';skinTone='#efc6a5';hair='#4a2b1d'}
+ // legs and boots
+ ctx.fillStyle='#111722';ctx.beginPath();ctx.roundRect(-8,12,6,13,2);ctx.roundRect(2,12,6,13,2);ctx.fill();
+ ctx.fillStyle=sukuna?'#241b24':madara?'#171923':scorpion?'#171717':spider?'#172d61':kratos?'#343941':suit;ctx.beginPath();ctx.roundRect(-10,21,9,5,2);ctx.roundRect(1,21,9,5,2);ctx.fill();
+ // Character-specific layered costume silhouettes, drawn behind the torso.
+ if(madara){
+   // Madara's layered crimson Uchiha battle armor over a dark shinobi under-suit.
+   ctx.fillStyle='#171923';ctx.beginPath();ctx.moveTo(-10,-5);ctx.lineTo(-16,1);ctx.lineTo(-18,20);ctx.lineTo(-12,25);ctx.lineTo(0,22);ctx.lineTo(12,25);ctx.lineTo(18,20);ctx.lineTo(16,1);ctx.lineTo(10,-5);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#7e2634';ctx.strokeStyle='#c16a70';ctx.lineWidth=1.2;for(let side of [-1,1]){ctx.beginPath();ctx.moveTo(side*8,-3);ctx.lineTo(side*15,2);ctx.lineTo(side*13,18);ctx.lineTo(side*5,16);ctx.closePath();ctx.fill();ctx.stroke();}
+   ctx.strokeStyle='#d5a0a0';ctx.lineWidth=1;for(let y=2;y<18;y+=5){ctx.beginPath();ctx.moveTo(-13,y);ctx.lineTo(13,y);ctx.stroke();}
+ } else if(itachi){
+   // Long black Akatsuki cloak with tall collar, red cloud emblems and flowing hem.
+   ctx.fillStyle='#080a10';ctx.strokeStyle='#626878';ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(-10,-5);ctx.lineTo(-16,-1);ctx.lineTo(-19,22);ctx.quadraticCurveTo(0,29,19,22);ctx.lineTo(16,-1);ctx.lineTo(10,-5);ctx.lineTo(7,-10);ctx.lineTo(-7,-10);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#c52b39';ctx.beginPath();ctx.ellipse(-11,11,3.8,5.2,-.25,0,Math.PI*2);ctx.ellipse(11,11,3.8,5.2,.25,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#e9d8dc';ctx.lineWidth=1;ctx.beginPath();ctx.arc(-11,11,2.1,0,Math.PI*2);ctx.arc(11,11,2.1,0,Math.PI*2);ctx.stroke();
+ }
+ if(naruto){
+   // Kurama chakra mantle and seven visible chakra tails fanning behind him.
+   ctx.strokeStyle='#ffb52e';ctx.lineWidth=3.4;ctx.lineCap='round';for(let t=0;t<7;t++){let side=t-3;ctx.beginPath();ctx.moveTo(side*2,16);ctx.quadraticCurveTo(side*5,25,side*9,31+Math.abs(side)*1.5);ctx.stroke();}
+   ctx.fillStyle='#ff9b27';ctx.globalAlpha=.35;ctx.beginPath();ctx.ellipse(0,7,17,17,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ }
+ // torso with shoulders and waist
+ const grad=ctx.createLinearGradient(-12,-2,12,17);grad.addColorStop(0,'#ffffff55');grad.addColorStop(.35,suit);grad.addColorStop(1,'#080d18');
+ ctx.fillStyle=grad;ctx.strokeStyle='#ffffffaa';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-7,-3);ctx.quadraticCurveTo(-15,-2,-14,5);ctx.lineTo(-10,16);ctx.quadraticCurveTo(0,20,10,16);ctx.lineTo(14,5);ctx.quadraticCurveTo(15,-2,7,-3);ctx.closePath();ctx.fill();ctx.stroke();
+ // arms, gloves and shoulder pads
+ for(const side of [-1,1]){ctx.strokeStyle=suit;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(side*9,0);ctx.lineTo(side*14,9);ctx.stroke();ctx.fillStyle=spider?'#182d62':suit;ctx.beginPath();ctx.arc(side*14,10,3.3,0,Math.PI*2);ctx.fill();}
+ // Tailored outfit layer: visible sleeves, jacket panels, belt and seams rather than a colored outline.
+ ctx.fillStyle=sukuna?'#241b24':madara?'#7e2634':scorpion?'#171717':id==='itachi'?'#080a10':id==='obito'?'#39495b':id==='luffy'?'#b82e2d':id==='naruto'?'#f07825':id==='goku'?'#f07824':id==='kratos'?'#30343c':spider?'#c82035':suit;
+ ctx.beginPath();ctx.moveTo(-11,-1);ctx.lineTo(-16,7);ctx.lineTo(-12,13);ctx.lineTo(-8,8);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(11,-1);ctx.lineTo(16,7);ctx.lineTo(12,13);ctx.lineTo(8,8);ctx.closePath();ctx.fill();
+ ctx.strokeStyle=id==='itachi'?'#c52b39':id==='luffy'?'#f0c52d':id==='naruto'?'#314d8a':id==='kratos'?'#c52e3e':id==='spider'?'#f7faff':'#ffffffaa';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(-7,-1);ctx.lineTo(-5,15);ctx.moveTo(7,-1);ctx.lineTo(5,15);ctx.stroke();
+ ctx.fillStyle=id==='luffy'?'#f0c52d':id==='itachi'?'#b51f36':id==='kratos'?'#aeb4bf':'#182235';ctx.fillRect(-10,14,20,3);
+ ctx.fillStyle='#d9e2ef';ctx.fillRect(-1,14,2,3);
+ // neck and face / mask
+ ctx.fillStyle=skinTone;ctx.fillRect(-3,-9,6,6);ctx.beginPath();ctx.ellipse(0,-16,7.7,9.5,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff9';ctx.lineWidth=1;ctx.stroke();
+ // hair silhouettes characteristic to each hero
+ ctx.fillStyle=hair;ctx.beginPath();
+ if(itachi){ctx.moveTo(-8,-16);ctx.lineTo(-12,-27);ctx.lineTo(-5,-23);ctx.lineTo(0,-31);ctx.lineTo(5,-23);ctx.lineTo(11,-27);ctx.lineTo(8,-14)}
+ else if(obito){ctx.ellipse(0,-23,8,4,0,Math.PI,Math.PI*2)}
+ else if(luffy){ctx.moveTo(-8,-16);ctx.lineTo(-12,-27);ctx.lineTo(-3,-23);ctx.lineTo(0,-30);ctx.lineTo(6,-23);ctx.lineTo(11,-27);ctx.lineTo(8,-14)}
+ else if(goku){ctx.moveTo(-8,-16);ctx.lineTo(-11,-28);ctx.lineTo(-4,-23);ctx.lineTo(-1,-34);ctx.lineTo(3,-24);ctx.lineTo(10,-30);ctx.lineTo(8,-14)}
+ else if(naruto){ctx.moveTo(-8,-17);ctx.lineTo(-10,-27);ctx.lineTo(-4,-24);ctx.lineTo(0,-31);ctx.lineTo(4,-24);ctx.lineTo(10,-28);ctx.lineTo(8,-14)}
+ else if(sonic){ctx.moveTo(-7,-13);ctx.lineTo(-17,-27);ctx.lineTo(-4,-22);ctx.lineTo(3,-35);ctx.lineTo(7,-22);ctx.lineTo(17,-27);ctx.lineTo(8,-10)}
+ else if(kratos) ctx.ellipse(0,-23,8,3,0,Math.PI,Math.PI*2)
+ else if(spider) ctx.ellipse(0,-16,8,10,0,0,Math.PI*2)
+ else if(celeb && id==='ronaldo') ctx.ellipse(0,-23,8,3,0,Math.PI,Math.PI*2)
+ else if(celeb && id==='messi') ctx.ellipse(0,-23,8,5,0,Math.PI,Math.PI*2)
+ else if(celeb) ctx.ellipse(0,-23,8,4,0,Math.PI,Math.PI*2)
+ else ctx.ellipse(0,-23,8,4,0,Math.PI,Math.PI*2)
+ ctx.closePath();ctx.fill();
+ if(sukuna){ctx.strokeStyle='#a51f39';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-5,-19);ctx.lineTo(-8,-15);ctx.moveTo(5,-19);ctx.lineTo(8,-15);ctx.moveTo(-4,-11);ctx.lineTo(-7,-8);ctx.moveTo(4,-11);ctx.lineTo(7,-8);ctx.stroke();}
+ if(madara||itachi||obito){ctx.fillStyle='#b9162d';ctx.beginPath();ctx.ellipse(-3,-16,2.4,2.4,0,0,7);ctx.ellipse(3,-16,2.4,2.4,0,0,7);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-3,-16,1,0,7);ctx.arc(3,-16,1,0,7);ctx.fill();}
+ if(spider){ctx.fillStyle='#f7faff';ctx.beginPath();ctx.ellipse(-3,-16,2.4,3.8,-.25,0,7);ctx.ellipse(3,-16,2.4,3.8,.25,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=.8;for(let a=-1;a<=1;a++){ctx.beginPath();ctx.moveTo(a*3,-9);ctx.lineTo(a*5,0);ctx.stroke()}}
+ else {ctx.fillStyle='#201b1a';ctx.fillRect(-4,-17,2,1.5);ctx.fillRect(2,-17,2,1.5);ctx.strokeStyle='#805b4b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,-11);ctx.quadraticCurveTo(0,-10,2,-11);ctx.stroke()}
+ // costume emblems and signature accents
+ if(sukuna){ctx.strokeStyle='#a51f39';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-9,-2);ctx.lineTo(-5,5);ctx.lineTo(-9,11);ctx.moveTo(9,-2);ctx.lineTo(5,5);ctx.lineTo(9,11);ctx.stroke();}
+ if(madara){ctx.fillStyle='#171923';ctx.fillRect(-10,-5,20,20);ctx.strokeStyle='#9b3544';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(8,12);ctx.moveTo(8,-2);ctx.lineTo(-8,12);ctx.stroke();}
+ else if(itachi){ctx.fillStyle='#a91f32';ctx.fillRect(-10,-3,20,19);ctx.strokeStyle='#e7dce0';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7,1);ctx.lineTo(7,12);ctx.moveTo(7,1);ctx.lineTo(-7,12);ctx.stroke();ctx.fillStyle='#111';ctx.fillRect(-10,14,20,4)}
+ else if(obito){ctx.fillStyle='#68798d';ctx.beginPath();ctx.arc(0,5,7,0,7);ctx.fill();ctx.strokeStyle='#d5dce7';ctx.lineWidth=1;for(let a=0;a<5;a++){ctx.beginPath();ctx.moveTo(-8+a*4,2);ctx.lineTo(-8+a*4,9);ctx.stroke()}}
+ else if(luffy){ctx.fillStyle='#f0c52d';ctx.fillRect(-10,-5,20,4);ctx.fillStyle='#9e2724';ctx.fillRect(-10,1,20,15);ctx.fillStyle='#d8b27b';ctx.fillRect(-12,12,24,4)}
+ else if(spider){ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,2);ctx.lineTo(-4,7);ctx.lineTo(0,12);ctx.lineTo(4,7);ctx.closePath();ctx.stroke()}
+ else if(goku){ctx.fillStyle='#2462b8';ctx.fillRect(-10,2,20,3);ctx.fillStyle='#f7d8a0';ctx.fillRect(-3,6,6,3)}
+ else if(naruto){ctx.fillStyle='#314d8a';ctx.fillRect(-7,-5,14,3);ctx.fillStyle='#d5d9e3';ctx.fillRect(-5,-5,10,2)}
+ else if(kratos){ctx.strokeStyle='#c52e3e';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-7,-21);ctx.lineTo(7,12);ctx.stroke()}
+ else if(celeb){ctx.fillStyle=id==='ronaldo'?'#d9aa36':id==='messi'?'#fff':'#20242c';ctx.fillRect(-8,3,16,3);ctx.fillStyle='#fff';ctx.font='bold 5px Arial';ctx.textAlign='center';ctx.fillText(id==='ronaldo'?'7':id==='messi'?'10':'NJ',0,13)}
+ else {ctx.strokeStyle='#fff9';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-6,4);ctx.lineTo(6,4);ctx.stroke()}
+ // Signature accessories make the three requested anime skins recognizable at game scale.
+ if(madara){
+   // Long, spiked black hair and the red segmented Uchiha battle armor silhouette.
+   ctx.fillStyle='#111018';ctx.beginPath();ctx.moveTo(-10,-17);ctx.lineTo(-17,-34);ctx.lineTo(-7,-28);ctx.lineTo(-3,-40);ctx.lineTo(3,-29);ctx.lineTo(11,-38);ctx.lineTo(10,-25);ctx.lineTo(17,-31);ctx.lineTo(11,-14);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#9c263e';ctx.beginPath();ctx.ellipse(-3,-16,2.1,1.3,0,0,Math.PI*2);ctx.ellipse(3,-16,2.1,1.3,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#6e1d30';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-7,-20);ctx.lineTo(-1,-18);ctx.moveTo(1,-18);ctx.lineTo(7,-20);ctx.stroke();
+ } else if(scorpion){
+   // Scorpion's hood, gold face mask, black-and-gold ninja armor.
+   ctx.fillStyle='#111';ctx.beginPath();ctx.moveTo(-11,-15);ctx.lineTo(-14,-29);ctx.lineTo(0,-37);ctx.lineTo(14,-29);ctx.lineTo(11,-15);ctx.closePath();ctx.fill();
+   // Clearly visible eyes above Scorpion's lower-face mask: dark eye sockets with a narrow golden glow.
+   ctx.fillStyle='#0a0a0a';ctx.beginPath();ctx.ellipse(-3.7,-19.2,3.2,1.8,-.12,0,Math.PI*2);ctx.ellipse(3.7,-19.2,3.2,1.8,.12,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#f4c84d';ctx.beginPath();ctx.ellipse(-3.7,-19.2,1.35,.8,-.12,0,Math.PI*2);ctx.ellipse(3.7,-19.2,1.35,.8,.12,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#d7a52d';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-7,-21.5);ctx.lineTo(-1,-22.2);ctx.moveTo(1,-22.2);ctx.lineTo(7,-21.5);ctx.stroke();
+   // Gold-and-black segmented ninja mask covers the nose and mouth, leaving the eyes exposed.
+   ctx.fillStyle='#d7a52d';ctx.strokeStyle='#f6d36b';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-7,-15);ctx.lineTo(7,-15);ctx.lineTo(6,-8);ctx.lineTo(2,-5);ctx.lineTo(-2,-5);ctx.lineTo(-6,-8);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#171717';ctx.beginPath();ctx.moveTo(-3,-13);ctx.lineTo(3,-13);ctx.lineTo(2,-8);ctx.lineTo(0,-7);ctx.lineTo(-2,-8);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#171717';ctx.fillRect(-10,-5,20,19);ctx.strokeStyle='#d7a52d';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(8,12);ctx.moveTo(8,-2);ctx.lineTo(-8,12);ctx.stroke();
+ } else if(itachi){
+   // High black Akatsuki collar and forehead protector with engraved plate.
+   ctx.fillStyle='#080a10';ctx.beginPath();ctx.moveTo(-12,-5);ctx.lineTo(-9,-12);ctx.lineTo(9,-12);ctx.lineTo(12,-5);ctx.lineTo(9,8);ctx.lineTo(-9,8);ctx.closePath();ctx.fill();ctx.strokeStyle='#687080';ctx.lineWidth=1;ctx.stroke();
+   ctx.fillStyle='#252a35';ctx.fillRect(-10,-29,20,5);ctx.fillStyle='#aeb8c7';ctx.fillRect(-6,-29,12,4);ctx.strokeStyle='#252a35';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-3,-28);ctx.quadraticCurveTo(0,-31,3,-27);ctx.stroke();
+   // Red cloud motif on the cloak.
+   ctx.strokeStyle='#e6e8ed';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,8,4,Math.PI*.15,Math.PI*.85);ctx.stroke();ctx.beginPath();ctx.arc(0,8,4,Math.PI*1.15,Math.PI*1.85);ctx.stroke();
+ } else if(obito){
+   // Full orange spiral mask: broad faceplate, concentric grooves and one eye aperture.
+   ctx.fillStyle='#d96a27';ctx.strokeStyle='#ffb16b';ctx.lineWidth=1.7;ctx.beginPath();ctx.ellipse(0,-16,9.5,10.8,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.strokeStyle='#873717';ctx.lineWidth=1.25;for(let rr of [7.6,5.4,3.2]){ctx.beginPath();ctx.arc(0,-16,rr,-2.65,2.5);ctx.stroke();}
+   ctx.fillStyle='#fff0dc';ctx.beginPath();ctx.ellipse(3.2,-18.3,2.8,2,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#b9162d';ctx.beginPath();ctx.arc(3.2,-18.3,1.25,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#303744';ctx.fillRect(-11,-5,22,5);ctx.fillStyle='#aeb8c7';ctx.fillRect(-8,-5,16,2);
+ } else if(luffy){
+   // Wide straw hat brim, crown, and red hat band.
+   ctx.fillStyle='#d7aa54';ctx.strokeStyle='#805a29';ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,-27,15,4.2,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.fillStyle='#e8c879';ctx.beginPath();ctx.ellipse(0,-30,8.5,5.5,0,Math.PI,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.strokeStyle='#b62e32';ctx.lineWidth=2.2;ctx.beginPath();ctx.ellipse(0,-29,8,2.2,0,Math.PI,Math.PI*2);ctx.stroke();
+   ctx.fillStyle='#f2d5a5';ctx.fillRect(-12,10,24,3); // open red vest detail
+ }
+ if(kratos){
+   // Kratos-inspired ash-pale warrior with a bold red diagonal warpaint and leather armor.
+   ctx.fillStyle='#d9dce1';ctx.beginPath();ctx.ellipse(0,-22,7.8,4.2,0,Math.PI,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#b52a3b';ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(-7,-25);ctx.lineTo(-3,-17);ctx.lineTo(1,-10);ctx.lineTo(5,7);ctx.stroke();
+   ctx.fillStyle='#5c626d';ctx.fillRect(-9,1,18,3);ctx.fillStyle='#aeb5c0';ctx.fillRect(-8,2,4,2);ctx.fillRect(4,2,4,2);
+   ctx.strokeStyle='#c3c8d1';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-8,12);ctx.moveTo(12,0);ctx.lineTo(8,12);ctx.stroke();
+ }
+ ctx.restore();
+ if(shield){ctx.beginPath();ctx.arc(ship.x,ship.y,25,0,Math.PI*2);ctx.strokeStyle='#59eaff';ctx.lineWidth=2;ctx.stroke()}
+}
+function drawSusanoo(){
+ const intro=susanooIntro>0?1-susanooIntro/48:1, pulse=1+Math.sin(performance.now()*.008)*.025;
+ ctx.save();ctx.translate(ship.x,ship.y);ctx.globalAlpha=susanooIntro>0?Math.min(1,intro*1.5):.9;ctx.scale((.55+intro*.45)*pulse,(.55+intro*.45)*pulse);
+ // A spectral blue Susanoo forms around the player: helmet, ribcage, shoulders and arms.
+ ctx.shadowBlur=25;ctx.shadowColor='#168cff';ctx.strokeStyle='#55baff';ctx.fillStyle='#1679d455';ctx.lineWidth=5;ctx.lineJoin='round';
+ ctx.beginPath();ctx.moveTo(-22,-29);ctx.lineTo(-27,-51);ctx.lineTo(-12,-44);ctx.lineTo(0,-62);ctx.lineTo(12,-44);ctx.lineTo(27,-51);ctx.lineTo(22,-29);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#061a36';ctx.beginPath();ctx.ellipse(0,-35,13,16,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+ ctx.beginPath();ctx.moveTo(-17,-18);ctx.quadraticCurveTo(-35,-9,-31,20);ctx.lineTo(-19,31);ctx.lineTo(-12,10);ctx.lineTo(0,20);ctx.lineTo(12,10);ctx.lineTo(19,31);ctx.lineTo(31,20);ctx.quadraticCurveTo(35,-9,17,-18);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-20,-12);ctx.lineTo(-36,4);ctx.lineTo(-31,22);ctx.moveTo(20,-12);ctx.lineTo(36,4);ctx.lineTo(31,22);ctx.stroke();
+ ctx.strokeStyle='#d9f6ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-12,-4);ctx.lineTo(-7,12);ctx.lineTo(0,16);ctx.lineTo(7,12);ctx.lineTo(12,-4);ctx.stroke();
+ // layered helmet crest, shoulder guards and engraved chest plate for a stronger armored silhouette
+ ctx.fillStyle='#164c91';ctx.strokeStyle='#a8e7ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-25,-20);ctx.lineTo(-43,-31);ctx.lineTo(-35,-8);ctx.lineTo(-22,-5);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(25,-20);ctx.lineTo(43,-31);ctx.lineTo(35,-8);ctx.lineTo(22,-5);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#0b2b59';ctx.beginPath();ctx.moveTo(-12,-13);ctx.lineTo(0,-5);ctx.lineTo(12,-13);ctx.lineTo(16,18);ctx.lineTo(0,27);ctx.lineTo(-16,18);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#d9f6ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-8,-43);ctx.lineTo(0,-57);ctx.lineTo(8,-43);ctx.moveTo(-29,4);ctx.lineTo(-22,19);ctx.moveTo(29,4);ctx.lineTo(22,19);ctx.stroke();
+ // blue chakra flames orbit the armor while active
+ if(susanooActive>0){for(let i=0;i<5;i++){let a=performance.now()*.003+i*Math.PI*2/5;let x=Math.cos(a)*39,y=-8+Math.sin(a)*31;ctx.fillStyle='#49baff';ctx.globalAlpha=.55;ctx.beginPath();ctx.ellipse(x,y,4,10,a,0,Math.PI*2);ctx.fill()}}
+ ctx.restore();
+}
+function spawnBoss(){sfx('boss');const type=bossTypes[bossIndex%bossTypes.length];bossIndex++;const adjustedHP=Math.round(type.hp*.85);boss={...type,x:W/2,y:95,baseY:95,hp:adjustedHP,maxHp:adjustedHP,phase:Math.random()*6,attack:0,hitFlash:0,phaseLevel:1,handPose:0,handCooldown:95+Math.floor(Math.random()*35)};$('bossName').textContent=type.name;$('bossHPText').textContent=adjustedHP+' / '+adjustedHP+' HP';$('bossBar').style.width='100%';$('bossHud').classList.remove('hidden');$('fireBtn').classList.remove('hidden');$('sharinganBtn').classList.toggle('hidden',!(data.powers.sharingan>0));$('susanooBtn').classList.toggle('hidden',!(data.powers.susanoo>0));$('voidBtn').classList.toggle('hidden',!(data.powers.void>0));$('sukunaBtn').classList.toggle('hidden',!(data.powers.sukuna>0));$('timeStopBtn').classList.toggle('hidden',!(data.powers.timeStop>0));$('meteorBtn').classList.toggle('hidden',!(data.powers.meteor>0));burst(W/2,95,type.color,28)}
+function damageBoss(amount=10){if(!boss)return;boss.hp-=amount;sfx('hit');boss.hitFlash=5;burst(boss.x+(Math.random()-.5)*40,boss.y+15,boss.accent,5);sfx('damage');if(boss.hp<=0){score+=100;data.coins+=35;burst(boss.x,boss.y,boss.color,45);boss=null;$('bossHud').classList.add('hidden');$('fireBtn').classList.add('hidden');$('susanooBtn').classList.add('hidden');$('voidBtn').classList.add('hidden');$('sukunaBtn').classList.add('hidden');$('timeStopBtn').classList.add('hidden');$('meteorBtn').classList.add('hidden');timeStop=0;susanooActive=0;susanooIntro=0;bossTimer=Math.max(760,900-score*.10)+Math.random()*180;save()}}
+function drawBoss(){if(!boss)return;boss.phase+=.038+Math.min(score/18000,.025);boss.x=W/2+Math.sin(boss.phase)*Math.min(65,W*.17);boss.y=boss.baseY+Math.sin(boss.phase*1.7)*8;boss.attack++;ctx.save();ctx.translate(boss.x,boss.y);ctx.shadowBlur=18;ctx.shadowColor=boss.color;ctx.fillStyle=boss.hitFlash>0?'#ffffff':boss.color;ctx.strokeStyle=boss.accent;ctx.lineWidth=3;
+ // Layered boss aura, rotating sigils and armor glints for a stronger boss silhouette.
+ ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle=boss.accent;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(0,0,58+Math.sin(boss.attack*.06)*4,52, boss.phase*.15,0,Math.PI*2);ctx.stroke();for(let q=0;q<4;q++){const a=boss.phase+q*Math.PI/2;ctx.fillStyle=boss.accent;ctx.beginPath();ctx.arc(Math.cos(a)*53,Math.sin(a)*39,3.2,0,Math.PI*2);ctx.fill()}ctx.restore();
+ ctx.fillStyle=boss.accent;ctx.globalAlpha=.22;ctx.beginPath();ctx.moveTo(-26,-23);ctx.lineTo(-42,-34);ctx.lineTo(-35,-9);ctx.closePath();ctx.fill();ctx.beginPath();ctx.moveTo(26,-23);ctx.lineTo(42,-34);ctx.lineTo(35,-9);ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+ if(boss.kind==='beast'){ctx.beginPath();ctx.moveTo(-38,-20);ctx.lineTo(-32,-50);ctx.lineTo(-12,-34);ctx.lineTo(0,-42);ctx.lineTo(13,-34);ctx.lineTo(33,-51);ctx.lineTo(40,-18);ctx.lineTo(31,28);ctx.lineTo(0,46);ctx.lineTo(-31,28);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#392044';ctx.fillRect(-48,-8,17,29);ctx.fillRect(31,-8,17,29);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-14,-8,7,10,0,0,7);ctx.ellipse(14,-8,7,10,0,0,7);ctx.fill();ctx.fillStyle='#ff315c';ctx.fillRect(-17,-9,5,5);ctx.fillRect(12,-9,5,5);ctx.fillStyle='#170b20';ctx.beginPath();ctx.moveTo(-13,16);ctx.lineTo(0,29);ctx.lineTo(13,16);ctx.closePath();ctx.fill();ctx.strokeStyle='#f7d8ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,17);ctx.lineTo(-4,23);ctx.moveTo(8,17);ctx.lineTo(4,23);ctx.stroke()}
+ else if(boss.kind==='machine'){ctx.fillStyle='#353b4b';ctx.fillRect(-38,-31,76,65);ctx.strokeRect(-38,-31,76,65);ctx.fillStyle='#6c7b91';ctx.fillRect(-27,-43,54,15);ctx.fillRect(-52,-14,14,38);ctx.fillRect(38,-14,14,38);ctx.fillStyle='#ffdf6e';ctx.fillRect(-23,-9,14,13);ctx.fillRect(9,-9,14,13);ctx.fillStyle='#151a24';ctx.fillRect(-11,14,22,9);ctx.fillStyle='#ff5b50';ctx.fillRect(-5,-36,10,5);ctx.strokeStyle='#d6e0ef';ctx.beginPath();ctx.moveTo(-25,35);ctx.lineTo(-34,47);ctx.moveTo(25,35);ctx.lineTo(34,47);ctx.stroke()}
+ else if(boss.kind==='mask'){ctx.fillStyle='#11131a';ctx.beginPath();ctx.ellipse(0,0,35,44,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0f1f5';ctx.beginPath();ctx.ellipse(0,-2,29,39,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10121a';ctx.beginPath();ctx.ellipse(-12,-10,7,12,-.2,0,Math.PI*2);ctx.ellipse(12,-10,7,12,.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-5,7);ctx.lineTo(5,7);ctx.lineTo(0,23);ctx.closePath();ctx.fill();ctx.strokeStyle='#ff315c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-17,28);ctx.quadraticCurveTo(0,38,17,28);ctx.stroke()}
+ else if(boss.kind==='mutant'){ctx.beginPath();ctx.ellipse(0,0,39,43,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#17240d';ctx.fillRect(-23,-10,12,8);ctx.fillRect(11,-10,12,8);ctx.fillStyle='#f4ffb0';ctx.fillRect(-8,14,16,5);ctx.fillRect(-48,-12,14,30);ctx.fillRect(34,-12,14,30)}
+ else if(boss.kind==='titan'){ctx.beginPath();ctx.moveTo(-35,-42);ctx.lineTo(-16,-28);ctx.lineTo(0,-47);ctx.lineTo(18,-28);ctx.lineTo(36,-42);ctx.lineTo(43,26);ctx.lineTo(0,46);ctx.lineTo(-43,26);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-23,-8,13,9);ctx.fillRect(10,-8,13,9);ctx.fillStyle='#1b3c50';ctx.fillRect(-13,15,26,8)}
+ else if(boss.kind==='dragon'){ctx.beginPath();ctx.moveTo(-42,-15);ctx.lineTo(-65,-42);ctx.lineTo(-25,-31);ctx.lineTo(0,-44);ctx.lineTo(25,-31);ctx.lineTo(65,-42);ctx.lineTo(42,-15);ctx.lineTo(35,28);ctx.lineTo(0,45);ctx.lineTo(-35,28);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff4c2';ctx.fillRect(-21,-7,11,8);ctx.fillRect(10,-7,11,8);ctx.fillStyle='#3b1010';ctx.fillRect(-10,14,20,6)}
+ else if(boss.kind==='queen'){ctx.beginPath();ctx.moveTo(-38,-20);ctx.lineTo(-30,-48);ctx.lineTo(-8,-30);ctx.lineTo(0,-55);ctx.lineTo(12,-30);ctx.lineTo(34,-48);ctx.lineTo(39,-15);ctx.lineTo(30,34);ctx.lineTo(0,44);ctx.lineTo(-30,34);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#26320c';ctx.beginPath();ctx.arc(-13,-5,6,0,7);ctx.arc(13,-5,6,0,7);ctx.fill();ctx.fillRect(-10,17,20,5)}
+ else{ctx.beginPath();ctx.moveTo(0,-45);ctx.bezierCurveTo(53,-15,43,35,0,43);ctx.bezierCurveTo(-43,35,-53,-15,0,-45);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-14,-4,6,0,7);ctx.arc(14,-4,6,0,7);ctx.fill();ctx.fillStyle='#17202c';ctx.fillRect(-9,15,18,4)}
+ // All bosses have articulated arms and visible hands; their pose changes during attacks.
+ const lunge=boss.handPose>0?Math.sin((boss.handPose/34)*Math.PI)*34:0;
+ const swing=Math.sin(boss.attack*.10)*7,armColor=boss.accent;
+ ctx.lineCap='round';ctx.lineJoin='round';
+ // Massive articulated arms: shoulder, forearm, palm and five visible fingers.
+ for(const side of [-1,1]){
+   const reach=side===-1?lunge:-lunge, hx=side*(57+reach*.65), hy=35+reach*.75+swing*side;
+   ctx.strokeStyle=boss.color;ctx.lineWidth=25;ctx.beginPath();ctx.moveTo(side*25,0);ctx.lineTo(side*43,14+swing*side);ctx.lineTo(hx,hy);ctx.stroke();
+   ctx.strokeStyle=armColor;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side*25,0);ctx.lineTo(side*43,14+swing*side);ctx.lineTo(hx,hy);ctx.stroke();
+   ctx.fillStyle=armColor;ctx.strokeStyle='#fff9';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(hx,hy,19,16,side*.18,0,Math.PI*2);ctx.fill();ctx.stroke();
+   for(let f=-2;f<=2;f++){let fx=hx+f*7,fy=hy+13+Math.abs(f)*2;ctx.strokeStyle=armColor;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(hx+f*5,hy+5);ctx.lineTo(fx,fy+8);ctx.stroke();ctx.strokeStyle='#fff9';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(fx,fy+3);ctx.lineTo(fx,fy+8);ctx.stroke()}
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx-side*5,hy-2,2.4,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();if(boss.hitFlash>0)boss.hitFlash--;
+ $('bossBar').style.width=Math.max(0,boss.hp/boss.maxHp*100)+'%';$('bossHPText').textContent=Math.max(0,boss.hp)+' / '+boss.maxHp+' HP';
+ // Multi-pattern boss attacks; this release slightly eases their cadence.
+ if(timeStop>0){timeStop--;return;}
+ const ratio=boss.hp/boss.maxHp;boss.phaseLevel=ratio<.35?3:ratio<.7?2:1;
+ const cadence=Math.round((boss.phaseLevel===3?29:boss.phaseLevel===2?42:58)*1.12);
+ if(boss.attack%cadence===0){
+   const spread=boss.phaseLevel===3?6:boss.phaseLevel===2?5:4;
+   for(let i=0;i<spread;i++){const offset=(i-(spread-1)/2)*Math.min(24,W*.055);blocks.push({x:boss.x-6+offset,y:boss.y+32,w:13,h:17,vx:offset*.025,rot:0,bossShot:true})}
+ }
+ if(boss.attack%(boss.phaseLevel===3?105:145)===0){
+   const target=Math.max(16,Math.min(W-16,ship.x));blocks.push({x:boss.x-7,y:boss.y+32,w:15,h:19,vx:(target-boss.x)*.012,rot:0,bossShot:true,aimed:true});
+ }
+ if(boss.kind==='mask'&&boss.attack%150===0){for(let i=0;i<6;i++)blocks.push({x:W*(i+1)/7,y:boss.y+25,w:13,h:24,vx:0,rot:0,bossShot:true})}
+ if(['dragon','queen','mutant','titan'].includes(boss.kind)&&boss.attack%95===0){for(let i=0;i<7;i++){let off=(i-3)*18;blocks.push({x:boss.x+off,y:boss.y+25,w:14,h:20,vx:off*.035,rot:0,bossShot:true,projectile:boss.kind==='titan'?'ice':boss.kind==='queen'?'toxic':'fire'})}}
+ // Every boss now performs a visible, damaging hand-grab. The warning gives the player time to dodge.
+ boss.handCooldown-=1;
+ if(boss.handCooldown<=0 && !boss.handHazard){
+   const side=Math.random()<.5?-1:1, targetX=Math.max(28,Math.min(W-28,ship.x));
+   boss.handHazard={x:targetX,y:boss.y+35,side,age:0};boss.handPose=34;
+   boss.handCooldown= Math.round((boss.phaseLevel===3?92:boss.phaseLevel===2?118:148)*1.10);
+ }
+ if(boss.handPose>0)boss.handPose--;
+ if(boss.handHazard){
+   const h=boss.handHazard;h.age++;
+   if(h.age<24){ctx.save();ctx.strokeStyle='#ff7188';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(h.x,H-34,20+Math.sin(h.age*.5)*5,0,Math.PI*2);ctx.stroke();ctx.restore()}
+   else {h.y+=(boss.kind==='titan'?5.4:4.7);ctx.save();ctx.translate(h.x,h.y);ctx.fillStyle=boss.accent;ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,24,20,0,0,Math.PI*2);ctx.fill();ctx.stroke();for(let f=-2;f<=2;f++){ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(f*8,9);ctx.lineTo(f*10,27+Math.abs(f)*2);ctx.stroke()}ctx.restore();
+     if(Math.abs(ship.x-h.x)<27&&Math.abs(ship.y-h.y)<30){if(shield){shield=false;burst(ship.x,ship.y,'#59eaff',18);boss.handHazard=null}else{finish();return}}
+     if(h.y>H+35)boss.handHazard=null;
+   }
+ }
+ // Signature hand abilities: telegraphed side walls, grabbing swipe, and thrown projectiles.
+ if(boss.kind==='wraith'&&boss.attack%125===0){for(let i=0;i<5;i++){const a=i*Math.PI*2/5+boss.phase;blocks.push({x:boss.x,y:boss.y+20,w:15,h:15,vx:Math.cos(a)*2.1,rot:0,bossShot:true,projectile:'void'})}}
+ if(boss.kind==='dragon'&&boss.attack%210===0){for(let i=0;i<3;i++)blocks.push({x:boss.x+(i-1)*25,y:boss.y+25,w:22,h:26,vx:(ship.x-boss.x)*.008+(i-1)*1.1,rot:0,bossShot:true,projectile:'fire'})}
+ if(boss.kind==='queen'&&boss.attack%185===0){for(let i=0;i<4;i++)blocks.push({x:W*(i+1)/5,y:boss.y+20,w:16,h:22,vx:(ship.x-W*(i+1)/5)*.006,rot:0,bossShot:true,projectile:'toxic'})}
+ if(boss.kind==='machine'&&boss.attack%190===0){blocks.push({x:0,y:boss.y+30,w:W*.34,h:17,vx:0,rot:0,bossShot:true,projectile:'barrier'});blocks.push({x:W*.66,y:boss.y+30,w:W*.34,h:17,vx:0,rot:0,bossShot:true,projectile:'barrier'})}
+ if(boss.kind==='mask'&&boss.attack%175===0){blocks.push({x:Math.max(0,ship.x-34),y:-25,w:68,h:26,vx:0,rot:0,bossShot:true,projectile:'grab'})}
+ if(boss.kind==='beast'&&boss.attack%160===0){for(let side of [-1,1])blocks.push({x:boss.x+side*48,y:boss.y+30,w:27,h:22,vx:side*2.1,rot:0,bossShot:true,projectile:'claw'})}
+ if(boss.kind==='mutant'&&boss.attack%130===0){for(let i=0;i<3;i++)blocks.push({x:boss.x-12+i*12,y:boss.y+35,w:19,h:19,vx:(ship.x-boss.x)*.012+(i-1)*1.4,rot:0,bossShot:true,projectile:'toxic'})}
+ if(boss.kind==='titan'&&boss.attack%260===0){freezeMode=115;freezeWarn=35;sfx('freeze');blocks.forEach(b=>{if(!b.bossShot)b.frozen=true});burst(W/2,H/2,'#9beaff',32)}
+}
+const zCache={};
+function paintZombie(g,kind,t,hurt){
+ const s=Math.sin(t),c=Math.cos(t),O='#10160f';
+ const path=(p,f,st=O,w=1.6)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=f;g.fill();g.strokeStyle=st;g.lineWidth=w;g.stroke()};
+ const oval=(x,y,rx,ry,f,st)=>{g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.fillStyle=f;g.fill();if(st){g.strokeStyle=st;g.lineWidth=1.5;g.stroke()}};
+ const line=(p,col,w)=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke()};
+ const limb=(p,col,w)=>{line(p,O,w+3);line(p,col,w);g.save();g.translate(-1,-1);line(p,'#ffffff22',w*.3);g.restore()};
+ const claw=(x,y,col,r)=>{oval(x,y,r,r,col,O);for(let k=-1;k<=1;k++)line([[x+k*r*.6,y+r*.5],[x+k*r*1.1,y+r*1.9]],'#e9e4c4',1.3)};
+ const eye=(x,y,r,col)=>{oval(x,y,r*1.7,r*1.5,'#141a10');g.shadowColor=col;g.shadowBlur=12;oval(x,y,r,r,col);g.shadowBlur=0;oval(x,y+.3,r*.35,r*.45,'#1a0d08')};
+ const teeth=(x,y,n,w)=>{for(let i=0;i<n;i++){const a=x+i*w;path([[a,y],[a+w*.8,y],[a+w*.4,y+3]],'#eee6c8',O,.6)}};
+ const skin=(a,b,d,y0,y1)=>{const q=g.createLinearGradient(-12,y0,12,y1);q.addColorStop(0,a);q.addColorStop(.55,b);q.addColorStop(1,d);return q};
+ g.lineCap=g.lineJoin='round';
+ oval(0,26,kind==='brute'?24:16,4,'#0008');
+ if(kind==='walker'){
+  limb([[-5,10],[-8,17+s*2],[-8,23+s*2]],'#3b4658',6);limb([[5,10],[8,17-s*2],[8,23-s*2]],'#323c4c',6);
+  oval(-9,24+s*2,5,3,'#20201f',O);oval(9,24-s*2,5,3,'#20201f',O);
+  path([[-11,-10],[11,-9],[13,12],[8,9],[4,15],[0,10],[-6,14],[-12,10]],skin('#8b9cae','#56687c','#2f3a49',-10,14));
+  path([[-2,-9],[3,-9],[5,5],[1,9],[-2,4]],'#8e2f38');
+  for(let i=0;i<3;i++)line([[5,-1+i*3.5],[10,-2+i*3.5]],'#e6dfc0',1.4);
+  for(const d of [-1,1]){const y=9+d*s*3;limb([[d*10,-7],[d*17,0],[d*12,y]],'#8fab6b',5);claw(d*12,y+1,'#a9c583',3.4)}
+  g.save();g.translate(0,-22+Math.abs(s));g.rotate(s*.09);
+  path([[-12,-6],[-10,-15],[-1,-18],[10,-14],[12,-4],[9,7],[2,12],[-7,10],[-11,3]],skin('#cfe09a','#93ae6c','#566d47',-18,12));
+  oval(5,-13,5,3.5,'#d9828a',O);line([[3,-14],[6,-12],[8,-13]],'#8c3f4d',1);
+  eye(-5,-3,3.2,'#f6f27a');eye(5,-2,2,'#f6f27a');
+  path([[-6,5],[6,4],[4,10],[-4,10]],'#2a0f12');teeth(-5,5,4,2.6);
+  line([[-10,-9],[-5,-12]],'#2c3a24',2);g.restore();
+ }else if(kind==='runner'){
+  for(const d of [-1,1]){const k=d*s;limb([[d*4,8],[d*(10+k*2),14-k*5],[d*(7+k),23-k*7]],'#4a4036',5);oval(d*(8+k),24-k*7,4.5,3,'#d8d2c4',O)}
+  for(const d of [-1,1]){const k=-d*s;limb([[d*8,-7],[d*17,-3+k*5],[d*19,7+k*9]],'#c2b878',4);claw(d*19,8+k*9,'#d6cc8c',3)}
+  path([[-10,-10],[10,-10],[7,4],[8,13],[3,9],[0,14],[-4,9],[-8,12],[-7,3]],skin('#ee7a45','#b8452c','#6e2420',-10,14));
+  line([[0,-6],[0,7]],'#f7c9a0',1);
+  g.save();g.translate(s*1.2,-19);g.rotate(c*.08);
+  path([[-12,4],[-13,-9],[-5,-17],[6,-17],[13,-8],[12,5],[7,-6],[-7,-6]],'#8f3023');
+  path([[-8,-9],[0,-13],[8,-9],[9,2],[4,11],[-4,11],[-9,2]],skin('#e8e2a0','#b5b466','#727a3c',-13,11));
+  line([[-7,-6],[-2,-3]],O,2);line([[7,-6],[2,-3]],O,2);eye(-4,-2,2.3,'#ff4a3d');eye(4,-2,2.3,'#ff4a3d');
+  oval(0,6,4.5,4+s,'#330b0b',O);teeth(-3.5,3,3,2.6);g.restore();
+ }else if(kind==='brute'){
+  for(const d of [-1,1]){limb([[d*8,9],[d*11,22+d*s*1.5]],'#3d4636',9);oval(d*12,24+d*s*1.5,7,4,'#1c1c1a',O)}
+  path([[-22,-16],[-9,-22],[9,-22],[22,-16],[17,2],[11,15],[-11,15],[-17,2]],skin('#a7bd83','#6c8656','#3c5034',-22,15));
+  line([[-9,-10],[-1,-7],[0,6]],'#47603c',1.5);line([[9,-10],[1,-7]],'#47603c',1.5);
+  path([[-18,-18],[-12,-20],[11,12],[6,15]],'#5a3b28');oval(-3,-3,3,3,'#b9b4a4',O);
+  for(let i=0;i<4;i++)line([[7+i*2.4,-2+i*3],[11+i*2.4,-5+i*3]],'#e0d9b4',1.2);
+  for(const d of [-1,1]){const y=13+d*s*3;limb([[d*20,-13],[d*27,0],[d*24,y]],'#7f9b64',10);oval(d*24,y+3,8,7,'#93ad74',O);for(let k=-1;k<=1;k++)line([[d*24+k*4,y+4],[d*24+k*4,y+9]],'#3c5034',1.2);
+   for(let k=0;k<2;k++)path([[d*(13+k*6),-20+k*2],[d*(18+k*7),-30+k*4],[d*(19+k*4),-18+k*3]],'#d9d2b0')}
+  g.save();g.translate(0,-22+s*.8);
+  path([[-10,-9],[-5,-13],[6,-13],[10,-8],[11,6],[6,11],[-6,11],[-11,6]],skin('#b9cd90','#819c64','#4f6641',-13,11));
+  path([[-11,-6],[0,-3],[11,-6],[10,-1],[0,1],[-10,-1]],'#4a5c3a');eye(-5,1,2.2,'#ffab2e');eye(5,1,2.2,'#ffab2e');
+  path([[-7,6],[7,6],[6,10],[-6,10]],'#2a120e');for(const d of [-1,1])path([[d*3,10],[d*7,10],[d*6,3]],'#f0e8c9');g.restore();
+  if(hurt){g.shadowColor='#ff3b4f';g.shadowBlur=10;line([[-12,-14],[-5,-6],[-9,0],[-2,9]],'#ff5868',2.2);line([[-5,-6],[3,-9]],'#ff5868',1.6);g.shadowBlur=0}
+ }else{
+  for(const d of [-1,1]){limb([[d*6,12],[d*11,18],[d*9,23+d*s]],'#4d6b55',5);oval(d*10,24+d*s,5,3,'#27362c',O)}
+  for(const d of [-1,1]){limb([[d*10,-8],[d*18,-2+s*d*2],[d*16,9+s*d*2]],'#7fae7c',4);claw(d*16,10+s*d*2,'#98c690',3)}
+  oval(0,4,14+s*.8,14-s*.6,skin('#b7dca0','#6fa377','#38604a',-10,18),O);
+  g.shadowColor='#5dffa0';g.shadowBlur=14;oval(-4,6,5+s,5+s,'#6dffab');oval(6,1,3-s*.6,3-s*.6,'#a8ff9a');oval(4,11,2.5+c*.5,2.5+c*.5,'#6dffab');g.shadowBlur=0;
+  line([[-12,-2],[-6,1],[-4,6]],'#2f7a52',1.2);line([[12,8],[7,4],[6,1]],'#2f7a52',1.2);
+  g.save();g.translate(0,-18+s);
+  path([[-10,-5],[-7,-15],[2,-17],[10,-11],[11,1],[7,8],[-7,8],[-11,1]],skin('#cdeab0','#85b584','#48735a',-17,8));
+  oval(-6,-13,3,3,'#b6d86a',O);oval(7,-10,2,2,'#b6d86a',O);
+  eye(-5,-5,3.4,'#b8ff5c');eye(5,-5,3.4,'#b8ff5c');
+  oval(0,6+s,7,5+s*1.5,'#12351f',O);teeth(-5,3,4,2.7);
+  line([[-2,9+s],[-2,14+s*3]],'#6dffab',2.4);oval(-2,16+s*3,1.8,2.4,'#6dffab');g.restore();
+ }
+}
+function zFrame(kind,i,hurt){
+ const key=kind+i+hurt;if(!zCache[key]){const k=document.createElement('canvas');k.width=210;k.height=240;const g=k.getContext('2d');g.scale(3,3);g.translate(35,46);paintZombie(g,kind,i/16*Math.PI*2,hurt);zCache[key]=k}return zCache[key]}
+function drawZombie(b){
+ const cx=b.x+b.w/2,cy=b.y+b.h/2,sc=Math.min(1.12,b.w/31),rate={runner:.16,brute:.055,spitter:.08,walker:.085}[b.kind]||.085;
+ const t=b.y*rate+(b.phase||0),i=((Math.floor(t/(Math.PI*2)*16)%16)+16)%16;
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(Math.sin(t)*(b.kind==='walker'?.07:b.kind==='runner'?.05:.025));ctx.scale(sc,sc);
+ ctx.drawImage(zFrame(b.kind,i,b.kind==='brute'&&b.hp<2),-35,-46,70,80);ctx.restore();
+}
+function drawSharinganScene(dt){
+ // Cinematic finisher: freeze the arena, then automatically teleport around the boss
+ // and perform repeated katana slashes in a dark dimension.
+ ctx.fillStyle='#020106';ctx.fillRect(0,0,W,H);
+ const rawProgress=Math.min(1,1-sharinganAnim/sharinganTotal);
+ // The Sharingan eye descends into view before the automatic katana sequence.
+ const intro=0.24;
+ const progress=Math.max(0,Math.min(1,(rawProgress-intro)/(1-intro)));
+ if(rawProgress<intro){
+   const t=rawProgress/intro, er=Math.min(W*.25,94), eased=1-Math.pow(1-Math.min(1,t*1.12),3), eyeY=-er*1.35+(H*.40+er*1.35)*eased;
+   ctx.save();ctx.translate(W/2,eyeY);ctx.rotate((1-eased)*-.32);ctx.shadowBlur=42;ctx.shadowColor='#ff174d';
+   const pulse=1+Math.sin(t*22)*.025;ctx.scale(pulse,pulse);
+   // A fully circular Sharingan eye: dark outer rim, red iris, concentric rings and three tomoe.
+   ctx.fillStyle='#08050b';ctx.beginPath();ctx.arc(0,0,er*1.02,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#ff6b85';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,er*.96,0,Math.PI*2);ctx.stroke();
+   ctx.fillStyle='#bd092f';ctx.beginPath();ctx.arc(0,0,er*.86,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#5b071d';ctx.lineWidth=3;for(let r=er*.28;r<er*.83;r+=er*.18){ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);ctx.stroke()}
+   for(let i=0;i<3;i++){const a=i*Math.PI*2/3-.5;const tx=Math.cos(a)*er*.56,ty=Math.sin(a)*er*.56;ctx.save();ctx.translate(tx,ty);ctx.rotate(a+.7);ctx.fillStyle='#16030a';ctx.beginPath();ctx.arc(0,0,er*.105,0,Math.PI*2);ctx.arc(er*.12,-er*.08,er*.075,0,Math.PI*2);ctx.fill();ctx.restore()}
+   ctx.fillStyle='#100208';ctx.beginPath();ctx.arc(0,0,er*.19,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#ff9bad';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,er*.19,0,Math.PI*2);ctx.stroke();
+   ctx.restore();ctx.textAlign='center';ctx.fillStyle='#ff526f';ctx.font='bold 14px sans-serif';ctx.fillText('SHARINGAN',W/2,H*.78);
+   sharinganAnim-=dt;return;
+ }
+ const slashCount=8;
+ const phase=progress*slashCount;
+ const slashIndex=Math.min(slashCount-1,Math.floor(phase));
+ const local=phase-slashIndex;
+ const angle=slashIndex*2.399963;
+ const radius=Math.min(W*.31,112);
+ const px=W/2+Math.cos(angle)*radius;
+ const py=H*.43+Math.sin(angle)*Math.min(H*.20,66);
+ // Dark dimension and subtle red eclipse.
+ const glow=ctx.createRadialGradient(W/2,H*.43,4,W/2,H*.43,Math.max(W,H)*.65);
+ glow.addColorStop(0,'#18020b');glow.addColorStop(.55,'#08030b');glow.addColorStop(1,'#010105');
+ ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.globalAlpha=.22;ctx.strokeStyle='#8c1235';ctx.lineWidth=1;
+ for(let r=45;r<Math.max(W,H);r+=34){ctx.beginPath();ctx.ellipse(W/2,H*.43,r,r*.48,0,0,Math.PI*2);ctx.stroke()}
+ ctx.restore();
+ // Boss remains trapped in the center while the player strikes from changing positions.
+ if(boss){drawBossInCinematic(W/2,H*.43,1.28)}
+ // Teleport afterimages at the previous and next positions.
+ for(let k=2;k>=1;k--){const a=(slashIndex-k)*2.399963;const ax=W/2+Math.cos(a)*radius, ay=H*.43+Math.sin(a)*Math.min(H*.20,66);ctx.save();ctx.globalAlpha=.10/k;drawKatanaNinja(ax,ay,Math.atan2(H*.43-ay,W/2-ax));ctx.restore()}
+ // The ninja flickers in/out during each instantaneous teleport.
+ if(local>.12&&local<.9){ctx.save();ctx.globalAlpha=local<.25?(local-.12)/.13:local>.78?(.9-local)/.12:1;drawKatanaNinja(px,py,Math.atan2(H*.43-py,W/2-px));ctx.restore()}
+ // A sharp blade trail cuts straight through the boss's face, not around its body.
+ const sweep=Math.max(0,1-Math.abs(local-.52)/.30);
+ if(sweep>0){
+   ctx.save();ctx.translate(W/2,H*.43);ctx.globalAlpha=sweep;
+   ctx.shadowBlur=22;ctx.shadowColor='#ff174d';
+   ctx.strokeStyle='#f7fbff';ctx.lineWidth=5;ctx.lineCap='round';
+   ctx.beginPath();ctx.moveTo(-58,-34);ctx.lineTo(58,34);ctx.stroke();
+   ctx.strokeStyle='#ff315c';ctx.lineWidth=2;
+   ctx.beginPath();ctx.moveTo(-62,-37);ctx.lineTo(62,37);ctx.stroke();
+   // Brief impact flash centered exactly across the face.
+   ctx.fillStyle='#fff';ctx.shadowBlur=26;ctx.beginPath();ctx.arc(0,0,7+12*sweep,0,Math.PI*2);ctx.fill();
+   ctx.restore();
+   for(let j=0;j<7;j++){const x=W/2+(Math.random()-.5)*68,y=H*.43+(Math.random()-.5)*42;ctx.fillStyle='#ff5479';ctx.globalAlpha=sweep*(.45+Math.random()*.45);ctx.fillRect(x,y,3,3)}ctx.globalAlpha=1;
+ }
+ // Progressive HP display: the boss loses half its health over the sequence.
+ if(boss){const shown=Math.max(50,100-progress*50);$('bossBar').style.width=shown+'%';$('bossHPText').textContent=Math.ceil(boss.maxHp*shown/100)+' / '+boss.maxHp+' HP'}
+ ctx.textAlign='center';ctx.fillStyle='#ff315c';ctx.font='bold 16px sans-serif';ctx.fillText('SHARINGAN: KATANA ASSAULT',W/2,H*.79);
+ ctx.fillStyle='#e7dce4';ctx.font='11px sans-serif';ctx.fillText('TELEPORT  •  SLASH  •  TELEPORT',W/2,H*.79+21);
+ sharinganAnim-=dt;
+ if(sharinganAnim<=0){sharinganAnim=0;if(boss){boss.hp=Math.max(1,Math.ceil(boss.maxHp*.5));boss.hitFlash=0;$('bossBar').style.width='50%';$('bossHPText').textContent=boss.hp+' / '+boss.maxHp+' HP'}sharinganResolve=true;$('fireBtn').classList.remove('hidden');if(data.powers.sharingan>0)$('sharinganBtn').classList.remove('hidden');sfx('damage')}
+}
+
+function drawSukunaScene(dt){
+ const progress=1-sukunaAnim/sukunaTotal,cx=W/2,cy=H*.43;
+ const bg=ctx.createRadialGradient(cx,cy,3,cx,cy,Math.max(W,H)*.82);bg.addColorStop(0,'#641020');bg.addColorStop(.34,'#21050d');bg.addColorStop(1,'#010105');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Layered crimson domain and a more detailed shrine silhouette.
+ ctx.save();ctx.globalAlpha=.42+.22*Math.sin(progress*18);ctx.fillStyle='#b31d3b';ctx.shadowBlur=34;ctx.shadowColor='#ff244c';ctx.beginPath();ctx.arc(cx,cy-8,Math.min(W,H)*.23,0,Math.PI*2);ctx.fill();ctx.restore();
+ ctx.save();ctx.translate(cx,cy+18);ctx.shadowBlur=26;ctx.shadowColor='#ff244c';ctx.strokeStyle='#e83b59';ctx.fillStyle='#26050e';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(-82,34);ctx.lineTo(-72,-28);ctx.lineTo(-53,-52);ctx.lineTo(-35,-29);ctx.lineTo(-20,-66);ctx.lineTo(0,-88);ctx.lineTo(20,-66);ctx.lineTo(35,-29);ctx.lineTo(53,-52);ctx.lineTo(72,-28);ctx.lineTo(82,34);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.strokeStyle='#ff8294';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-94,-29);ctx.lineTo(94,-29);ctx.moveTo(-72,-51);ctx.lineTo(72,-51);ctx.moveTo(-44,-72);ctx.lineTo(44,-72);ctx.stroke();ctx.fillStyle='#ffb3c0';ctx.fillRect(-8,-92,16,12);ctx.restore();
+ if(boss)drawBossInCinematic(cx,cy,1.3);
+ // Fast, layered cuts visibly cross the boss itself, with a bright impact flash.
+ const count=30,phase=progress*count,index=Math.min(count-1,Math.floor(phase)),local=phase-index;
+ if(index!==sukunaLastSlash){sukunaLastSlash=index;sfx('slash')}
+ const bw=Math.min(W*.34,92),bh=Math.min(H*.20,66);
+ for(let i=0;i<Math.min(14,index+1);i++){
+   const t=i/14,ang=(i%2?1:-1)*(0.48+(i%5)*.19),off=((i*17)%31)-15;
+   const x1=cx-bw+off,y1=cy-bh+t*bh*1.6,x2=cx+bw-off,y2=cy+bh-t*bh*1.6;
+   ctx.save();ctx.globalAlpha=.18+.5*(i===index?1:.45);ctx.strokeStyle=i%3===0?'#fff5f6':(i%2?'#ff365a':'#ff9aaa');ctx.lineWidth=i===index?5:2.4;ctx.shadowBlur=i===index?22:9;ctx.shadowColor='#ff173f';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+ }
+ if(local<.55){ctx.save();ctx.globalAlpha=1-local/.55;ctx.strokeStyle='#fff';ctx.shadowBlur=30;ctx.shadowColor='#ff174b';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(cx-bw,cy-bh*.72);ctx.lineTo(cx+bw,cy+bh*.72);ctx.moveTo(cx+bw,cy-bh*.72);ctx.lineTo(cx-bw,cy+bh*.72);ctx.stroke();ctx.restore();}
+ // Small crimson sparks around the target add impact without obscuring the boss.
+ for(let i=0;i<18;i++){const a=i*2.399+progress*13,r=18+(i*11)%Math.max(25,Math.floor(Math.min(W,H)*.22));ctx.globalAlpha=.35+.55*Math.abs(Math.sin(progress*25+i));ctx.fillStyle=i%2?'#ff4767':'#fff0f2';ctx.fillRect(cx+Math.cos(a)*r,cy+Math.sin(a)*r,2.5,2.5)}ctx.globalAlpha=1;
+ ctx.textAlign='center';ctx.fillStyle='#ffb3c0';ctx.font='bold 17px sans-serif';ctx.fillText('MALEVOLENT SHRINE',cx,H*.79);ctx.fillStyle='#ffe8ec';ctx.font='11px sans-serif';ctx.fillText('CRIMSON DOMAIN  •  CLEAVE & DISMANTLE',cx,H*.79+20);
+ sukunaAnim-=dt;
+ if(sukunaAnim<=0){sukunaAnim=0;if(boss){boss.hp=Math.max(1,Math.ceil(boss.maxHp*.5));boss.hitFlash=0;$('bossBar').style.width='50%';$('bossHPText').textContent=boss.hp+' / '+boss.maxHp+' HP'}$('fireBtn').classList.toggle('hidden',!boss);if(boss&&data.powers.sharingan>0)$('sharinganBtn').classList.remove('hidden');if(boss&&data.powers.susanoo>0)$('susanooBtn').classList.remove('hidden');if(boss&&data.powers.void>0)$('voidBtn').classList.remove('hidden');if(boss&&data.powers.sukuna>0)$('sukunaBtn').classList.remove('hidden');sfx('damage')}
+}
+
+function drawVoidScene(dt){
+ // Gojo-inspired cinematic finisher: vanish, rapid teleport, seize the boss,
+ // then throw it out of the domain. Stylized energy effects; no graphic injury.
+ const progress=1-voidAnim/voidTotal, cx=W/2, cy=H*.43;
+ const bg=ctx.createRadialGradient(cx,cy,3,cx,cy,Math.max(W,H)*.8);
+ bg.addColorStop(0,'#17152f');bg.addColorStop(.38,'#080817');bg.addColorStop(1,'#010106');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ // Domain depth: layered infinite-space rings and distant stars.
+ ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=.28;
+ for(let i=0;i<11;i++){const r=24+i*24+progress*12;ctx.strokeStyle=i%2?'#8f8aff':'#d7d2ff';ctx.lineWidth=1+(i%3)*.35;ctx.beginPath();ctx.ellipse(0,0,r,r*.62,progress*.45+i*.12,0,Math.PI*2);ctx.stroke()}
+ for(let i=0;i<44;i++){const a=i*Math.PI*2/44+progress*.5,r=70+(i%5)*23;ctx.fillStyle='#d9d4ff';ctx.globalAlpha=.12+(i%4)*.025;ctx.fillRect(Math.cos(a)*r,Math.sin(a)*r,2,2)}ctx.restore();
+ // Player vanishes immediately, then reappears in rapid flashes around the boss.
+ const teleportPhase=progress>.12&&progress<.58;
+ if(teleportPhase){const q=(progress-.12)/.46, n= Math.floor(q*9), local=(q*9)%1;
+   for(let k=2;k>=1;k--){const a=(n-k)*2.399, x=cx+Math.cos(a)*Math.min(W*.32,105), y=cy+Math.sin(a)*Math.min(H*.19,60);ctx.save();ctx.globalAlpha=.13/k;drawGojoSilhouette(x,y);ctx.restore()}
+   if(local>.12&&local<.82){const a=n*2.399, x=cx+Math.cos(a)*Math.min(W*.32,105), y=cy+Math.sin(a)*Math.min(H*.19,60);ctx.save();ctx.globalAlpha=local<.25?(local-.12)/.13:local>.7?(.82-local)/.12:1;drawGojoSilhouette(x,y);ctx.restore()}
+   // Short violet-blue teleport streaks, not an outward blast.
+   ctx.save();ctx.globalAlpha=.45*(1-local);ctx.strokeStyle='#b8aaff';ctx.lineWidth=3;ctx.shadowBlur=18;ctx.shadowColor='#9b8cff';ctx.beginPath();ctx.moveTo(cx-42,cy-52);ctx.lineTo(cx+42,cy+52);ctx.stroke();ctx.restore();
+ }
+ // The exact active boss type is drawn in the domain, not a generic face.
+ let bx=cx, by=cy, bScale=1.28;
+ if(progress>=.58&&progress<.83){const t=(progress-.58)/.25;bx=cx+(t-.5)*W*.10;by=cy+Math.sin(t*Math.PI)*8}
+ if(progress>=.83){const t=Math.min(1,(progress-.83)/.17);bx=cx+t*W*.95;by=cy-t*H*.12;bScale=1.28*(1-t*.38)}
+ if(boss&&progress<.97){ctx.save();ctx.globalAlpha=progress>.90?Math.max(0,(.97-progress)/.07):1;drawBossInCinematic(bx,by,bScale);ctx.restore()}
+ // Grabbing phase: blue-violet bindings wrap the boss's arms and torso.
+ if(progress>=.58&&progress<.83){const t=(progress-.58)/.25;ctx.save();ctx.translate(cx,cy);ctx.globalAlpha=.55+.35*Math.sin(t*18);ctx.strokeStyle='#c8c0ff';ctx.shadowBlur=22;ctx.shadowColor='#9b8cff';ctx.lineWidth=7;
+   for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,55+i*13,34+i*9,t*2+i*.7,0,Math.PI*2);ctx.stroke()}
+   ctx.fillStyle='#f0edff';ctx.beginPath();ctx.arc(-50,-6,7+Math.sin(t*20)*2,0,Math.PI*2);ctx.arc(50,-6,7+Math.sin(t*20)*2,0,Math.PI*2);ctx.fill();ctx.restore();
+   ctx.textAlign='center';ctx.fillStyle='#d9d4ff';ctx.font='bold 14px sans-serif';ctx.fillText('DOMAIN GRIP',cx,H*.78);
+ }
+ // Throw: boss is propelled away and dissolves into harmless light fragments.
+ if(progress>=.83&&progress<.99){const t=(progress-.83)/.16;ctx.save();ctx.globalAlpha=.7*(1-t);ctx.strokeStyle='#b8aaff';ctx.shadowBlur=24;ctx.shadowColor='#9b8cff';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(bx,by);ctx.stroke();ctx.restore();
+   for(let i=0;i<12;i++){const a=i*Math.PI/6+progress*5;ctx.fillStyle=i%2?'#b8aaff':'#e5e0ff';ctx.globalAlpha=Math.max(0,1-t);ctx.beginPath();ctx.arc(bx+Math.cos(a)*(18+t*48),by+Math.sin(a)*(18+t*35),2.5,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+ }
+ if(progress<.12){ctx.textAlign='center';ctx.fillStyle='#e7e2ff';ctx.font='bold 17px sans-serif';ctx.fillText('UNLIMITED VOID',cx,H*.78)}
+ else if(progress<.58){ctx.textAlign='center';ctx.fillStyle='#e7e2ff';ctx.font='bold 15px sans-serif';ctx.fillText('INSTANT TRANSMISSION',cx,H*.78)}
+ else if(progress>=.83){ctx.textAlign='center';ctx.fillStyle='#e7e2ff';ctx.font='bold 15px sans-serif';ctx.fillText('VOID FINISHER',cx,H*.78)}
+ voidAnim-=dt;
+ if(voidAnim<=0){voidAnim=0;if(boss){boss.hp=1;damageBoss(2)}$('fireBtn').classList.toggle('hidden',!boss);if(boss&&data.powers.sharingan>0)$('sharinganBtn').classList.remove('hidden');if(boss&&data.powers.susanoo>0)$('susanooBtn').classList.remove('hidden');if(boss&&data.powers.void>0)$('voidBtn').classList.remove('hidden');if(boss&&data.powers.sukuna>0)$('sukunaBtn').classList.remove('hidden');sfx('damage')}
+}
+function drawGojoSilhouette(x,y){
+ ctx.save();ctx.translate(x,y);ctx.shadowBlur=18;ctx.shadowColor='#aaa0ff';
+ // White hair, dark blindfold and dark high-collar outfit silhouette.
+ ctx.fillStyle='#10101d';ctx.strokeStyle='#aaa0ff';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-10,-10);ctx.lineTo(-13,15);ctx.lineTo(-7,22);ctx.lineTo(7,22);ctx.lineTo(13,15);ctx.lineTo(10,-10);ctx.closePath();ctx.fill();ctx.stroke();
+ ctx.fillStyle='#e7eaff';ctx.beginPath();ctx.arc(0,-20,9,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-9,-23);ctx.lineTo(-12,-34);ctx.lineTo(-5,-29);ctx.lineTo(-1,-38);ctx.lineTo(3,-29);ctx.lineTo(10,-35);ctx.lineTo(9,-21);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#17162a';ctx.fillRect(-9,-23,18,5);ctx.restore();
+}
+
+function drawBossInCinematic(x,y,scale=1){
+ if(!boss)return;ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.shadowBlur=24;ctx.shadowColor=boss.color;ctx.fillStyle=boss.color;ctx.strokeStyle=boss.accent;ctx.lineWidth=3;
+ if(boss.kind==='beast'){ctx.beginPath();ctx.moveTo(-38,-20);ctx.lineTo(-32,-50);ctx.lineTo(-12,-34);ctx.lineTo(0,-42);ctx.lineTo(13,-34);ctx.lineTo(33,-51);ctx.lineTo(40,-18);ctx.lineTo(31,28);ctx.lineTo(0,46);ctx.lineTo(-31,28);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#392044';ctx.fillRect(-48,-8,17,29);ctx.fillRect(31,-8,17,29);ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(-14,-8,7,10,0,0,7);ctx.ellipse(14,-8,7,10,0,0,7);ctx.fill();ctx.fillStyle='#ff315c';ctx.fillRect(-17,-9,5,5);ctx.fillRect(12,-9,5,5)}
+ else if(boss.kind==='machine'){ctx.fillStyle='#353b4b';ctx.fillRect(-38,-31,76,65);ctx.strokeRect(-38,-31,76,65);ctx.fillStyle='#6c7b91';ctx.fillRect(-27,-43,54,15);ctx.fillRect(-52,-14,14,38);ctx.fillRect(38,-14,14,38);ctx.fillStyle='#ffdf6e';ctx.fillRect(-23,-9,14,13);ctx.fillRect(9,-9,14,13);ctx.fillStyle='#151a24';ctx.fillRect(-11,14,22,9)}
+ else if(boss.kind==='mask'){ctx.fillStyle='#11131a';ctx.beginPath();ctx.ellipse(0,0,35,44,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0f1f5';ctx.beginPath();ctx.ellipse(0,-2,29,39,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10121a';ctx.beginPath();ctx.ellipse(-12,-10,7,12,-.2,0,Math.PI*2);ctx.ellipse(12,-10,7,12,.2,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-5,7);ctx.lineTo(5,7);ctx.lineTo(0,23);ctx.closePath();ctx.fill();ctx.strokeStyle='#ff315c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-17,28);ctx.quadraticCurveTo(0,38,17,28);ctx.stroke()}
+ else if(boss.kind==='mutant'){ctx.beginPath();ctx.ellipse(0,0,39,43,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#17240d';ctx.fillRect(-23,-10,12,8);ctx.fillRect(11,-10,12,8);ctx.fillStyle='#f4ffb0';ctx.fillRect(-8,14,16,5);ctx.fillRect(-48,-12,14,30);ctx.fillRect(34,-12,14,30)}
+ else if(boss.kind==='titan'){ctx.beginPath();ctx.moveTo(-35,-42);ctx.lineTo(-16,-28);ctx.lineTo(0,-47);ctx.lineTo(18,-28);ctx.lineTo(36,-42);ctx.lineTo(43,26);ctx.lineTo(0,46);ctx.lineTo(-43,26);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-23,-8,13,9);ctx.fillRect(10,-8,13,9);ctx.fillStyle='#1b3c50';ctx.fillRect(-13,15,26,8)}
+ else if(boss.kind==='dragon'){ctx.beginPath();ctx.moveTo(-42,-15);ctx.lineTo(-65,-42);ctx.lineTo(-25,-31);ctx.lineTo(0,-44);ctx.lineTo(25,-31);ctx.lineTo(65,-42);ctx.lineTo(42,-15);ctx.lineTo(35,28);ctx.lineTo(0,45);ctx.lineTo(-35,28);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#fff4c2';ctx.fillRect(-21,-7,11,8);ctx.fillRect(10,-7,11,8)}
+ else if(boss.kind==='queen'){ctx.beginPath();ctx.moveTo(-38,-20);ctx.lineTo(-30,-48);ctx.lineTo(-8,-30);ctx.lineTo(0,-55);ctx.lineTo(12,-30);ctx.lineTo(34,-48);ctx.lineTo(39,-15);ctx.lineTo(30,34);ctx.lineTo(0,44);ctx.lineTo(-30,34);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#26320c';ctx.beginPath();ctx.arc(-13,-5,6,0,7);ctx.arc(13,-5,6,0,7);ctx.fill();ctx.fillRect(-10,17,20,5)}
+ else{ctx.beginPath();ctx.moveTo(0,-45);ctx.bezierCurveTo(53,-15,43,35,0,43);ctx.bezierCurveTo(-43,35,-53,-15,0,-45);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-14,-4,6,0,7);ctx.arc(14,-4,6,0,7);ctx.fill();ctx.fillStyle='#17202c';ctx.fillRect(-9,15,18,4)}
+ // Same articulated arms and hands used by the live boss sprite.
+ for(const side of [-1,1]){const hx=side*57,hy=35;ctx.strokeStyle=boss.color;ctx.lineWidth=25;ctx.beginPath();ctx.moveTo(side*25,0);ctx.lineTo(side*43,14);ctx.lineTo(hx,hy);ctx.stroke();ctx.strokeStyle=boss.accent;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(side*25,0);ctx.lineTo(side*43,14);ctx.lineTo(hx,hy);ctx.stroke();ctx.fillStyle=boss.accent;ctx.beginPath();ctx.ellipse(hx,hy,19,16,0,0,Math.PI*2);ctx.fill();for(let f=-2;f<=2;f++){ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(hx+f*5,hy+5);ctx.lineTo(hx+f*7,hy+22+Math.abs(f)*2);ctx.stroke()}}
+ ctx.restore();
+}
+
+function drawKatanaNinja(x,y,angle){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+ // dark-cloaked ninja body
+ ctx.fillStyle='#08090f';ctx.strokeStyle='#8b1738';ctx.lineWidth=1.5;
+ ctx.beginPath();ctx.moveTo(-8,-12);ctx.lineTo(8,-12);ctx.lineTo(13,15);ctx.lineTo(0,22);ctx.lineTo(-13,15);ctx.closePath();ctx.fill();ctx.stroke();
+ // headband and face silhouette
+ ctx.fillStyle='#11131b';ctx.beginPath();ctx.arc(0,-19,8,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#b9163d';ctx.fillRect(-8,-22,16,3);ctx.fillStyle='#f1dce4';ctx.fillRect(-5,-19,3,2);ctx.fillRect(2,-19,3,2);
+ // arm and katana, angled outward
+ ctx.strokeStyle='#171923';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(5,-7);ctx.lineTo(16,-1);ctx.stroke();
+ ctx.strokeStyle='#e8edf5';ctx.lineWidth=2.5;ctx.shadowBlur=12;ctx.shadowColor='#ff315c';ctx.beginPath();ctx.moveTo(15,-2);ctx.lineTo(39,-29);ctx.stroke();
+ ctx.strokeStyle='#9e173c';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(12,1);ctx.lineTo(19,-6);ctx.stroke();
+ ctx.restore();
+}
+function loop(t){if(!playing)return;let dt=Math.max(.2,Math.min((t-last)/16.67||1,3));last=t;
+ frameCount++;if(t-fpsStamp>500){fpsNow=Math.round(frameCount*1000/(t-fpsStamp));frameCount=0;fpsStamp=t}
+ if(sharinganAnim>0){drawSharinganScene(dt);if(playing)requestAnimationFrame(loop);return}
+ if(voidAnim>0){drawVoidScene(dt);if(playing)requestAnimationFrame(loop);return}
+ if(sukunaAnim>0){drawSukunaScene(dt);if(playing)requestAnimationFrame(loop);return}
+ score+=dt*.25;speed=2.7+Math.min(score/260,4.8);if(boostTime>0){boostTime-=dt;score+=dt*.15}
+ ctx.drawImage(bgLayer,0,0,W,H);
+ stars.forEach(s=>{s.y+=s.z*dt*speed*.42;if(s.y>H)s.y=0;ctx.globalAlpha=.18+s.z*.18;ctx.fillStyle='#ffe2a0';ctx.fillRect(s.x,s.y,s.z,s.z*2)});ctx.globalAlpha=1;
+ if(!boss){spawn+=dt;orbTimer+=dt;bossTimer-=dt;if(bossTimer<=0)spawnBoss();if(spawn>Math.max(17,42-score*.025)){spawn=0;let w=25+Math.random()*12;const kind=['walker','runner','brute','spitter'][Math.floor(Math.random()*4)];blocks.push({x:Math.random()*(W-w),y:-45,w:kind==='brute'?34:w,h:kind==='brute'?42:32+Math.random()*9,rot:0,kind,hp:kind==='brute'?2:1,phase:Math.random()*6})}}
+ if(orbTimer>82){orbTimer=0;orbs.push({x:24+Math.random()*(W-48),y:-20,r:6,phase:Math.random()*6})}
+ if(boss){shotTimer+=dt;if(shotTimer>11){shotTimer=0;shots.push({x:ship.x,y:ship.y-15,vy:-9,damage:susanooActive>0?22:10,blue:susanooActive>0})}}
+ if(susanooIntro>0)susanooIntro=Math.max(0,susanooIntro-dt);if(susanooActive>0){susanooActive=Math.max(0,susanooActive-dt);if(!boss)susanooActive=0}
+ shots.forEach(a=>{a.y+=a.vy*dt;if(a.blue){ctx.save();ctx.shadowBlur=18;ctx.shadowColor='#258dff';ctx.fillStyle='#55c8ff';ctx.beginPath();ctx.moveTo(a.x,a.y-5);ctx.quadraticCurveTo(a.x+10,a.y+3,a.x,a.y+17);ctx.quadraticCurveTo(a.x-10,a.y+3,a.x,a.y-5);ctx.fill();ctx.fillStyle='#e7fbff';ctx.beginPath();ctx.arc(a.x,a.y+5,3,0,Math.PI*2);ctx.fill();ctx.restore()}else{ctx.fillStyle='#8ff5ff';ctx.fillRect(a.x-2,a.y,4,13)}if(boss&&Math.abs(a.x-boss.x)<43&&Math.abs(a.y-boss.y)<40){a.y=-100;damageBoss(a.damage||10)}});shots=shots.filter(a=>a.y>-30);
+ blocks.forEach(b=>{b.y+=speed*dt*(b.bossShot?.65:(b.kind==='runner'?1.35:b.kind==='brute'?.72:1));if(!b.bossShot&&b.kind==='runner')b.x+=(ship.x-(b.x+b.w/2))*.012*dt;if(!b.bossShot&&b.kind==='spitter'&&Math.random()<.008)blocks.push({x:b.x+b.w/2,y:b.y+20,w:9,h:12,vx:(ship.x-b.x)*.012,kind:'spit',bossShot:true});b.x+=(b.vx||0)*dt;if(b.bossShot){ctx.fillStyle=b.projectile==='fire'?'#ff6948':b.projectile==='ice'?'#80eaff':b.projectile==='toxic'?'#a6ef48':b.projectile==='void'?'#b38aff':'#c77dff';ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.beginPath();ctx.roundRect(b.x,b.y,b.w,b.h,7);ctx.fill();ctx.stroke()}else drawZombie(b);if(ship.x+ship.r>b.x&&ship.x-ship.r<b.x+b.w&&ship.y+ship.r>b.y&&ship.y-ship.r<b.y+b.h){if(shield){shield=false;sfx('hit');burst(ship.x,ship.y,'#59eaff',14);b.y=H+100}else{sfx('zombie');finish()}}});blocks=blocks.filter(b=>b.y<H+40);
+ orbs.forEach(o=>{o.y+=speed*dt*.8;o.phase+=.08;if(magnet&&Math.hypot(ship.x-o.x,ship.y-o.y)<105){o.x+=(ship.x-o.x)*.09;o.y+=(ship.y-o.y)*.09}ctx.beginPath();ctx.arc(o.x,o.y,o.r+Math.sin(o.phase)*1.5,0,Math.PI*2);ctx.fillStyle='#ffdb63';ctx.fill();ctx.strokeStyle='#fff2b5';ctx.stroke();if(Math.hypot(ship.x-o.x,ship.y-o.y)<ship.r+o.r+1){score+=12;orbsCollected++;data.coins+=1;sfx('coin');burst(o.x,o.y,'#ffcf57',7);o.y=H+100}});orbs=orbs.filter(o=>o.y<H+25);
+ if(boss)drawBoss();
+ particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,2.5,2.5)});ctx.globalAlpha=1;particles=particles.filter(p=>p.life>0);
+ drawShip();if(susanooIntro>0||susanooActive>0)drawSusanoo();const sc=String(Math.floor(score)),se=$('score');if(se.textContent!==sc)se.textContent=sc;if(playing)requestAnimationFrame(loop)}
+$('soundBtn').onclick=()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 SOUND':'🔇 MUTED';if(soundOn){initAudio();sfx('tap')}};
+$('startBtn').onclick=()=>{initAudio();sfx('tap');start()};$('againBtn').onclick=()=>{initAudio();start()};
+updateUI();renderShop();renderAch();renderBoard();loadCloudProfile();
+})();
+</script><script>
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('button,a'))return;const r=document.createElement('i');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);r.animate([{transform:'scale(1)',opacity:1},{transform:'scale(7)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>r.remove()},{passive:true});
+const c=document.getElementById('coins'),w=c.parentElement;let prev=c.textContent;
+new MutationObserver(()=>{if(c.textContent===prev)return;prev=c.textContent;w.animate([{transform:'scale(1)'},{transform:'scale(1.16)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}).observe(c,{childList:true,characterData:true,subtree:true});
+})();
+</script></body></html>
